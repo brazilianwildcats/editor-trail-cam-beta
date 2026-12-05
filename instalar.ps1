@@ -1,0 +1,282 @@
+# =====================================================================================================
+#  EDITOR TRAIL CAM — instalador e atualizador (beta)            Editor Trail Cam — installer and updater
+#
+#  Para instalar OU atualizar, cole no PowerShell:         To install OR update, paste into PowerShell:
+#     irm https://raw.githubusercontent.com/brazilianwildcats/editor-trail-cam-beta/main/instalar.ps1 | iex
+#
+#  Instala em %LOCALAPPDATA%\Editor Trail Cam (sem precisar de administrador). Na atualização, troca só
+#  os arquivos do programa: a pasta "Dados do usuário" (câmeras, espécies, preferências, marca) nunca é tocada,
+#  e a versão anterior fica guardada em "Versões anteriores".
+# =====================================================================================================
+$ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'   # Invoke-WebRequest fica muito mais rápido sem a barra
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch {}
+
+$REPO = 'brazilianwildcats/editor-trail-cam-beta'
+$URL_VERSAO = "https://raw.githubusercontent.com/$REPO/main/versao.json"
+$URL_ZIP = "https://github.com/$REPO/releases/latest/download/editor-trail-cam.zip"
+$COMANDO = "irm https://raw.githubusercontent.com/$REPO/main/instalar.ps1 | iex"
+$HF_VERSAO = 'hyperframes@0.9.104'
+
+# para testar sem a internet / noutra pasta (uso do autor):
+#   $env:ETC_PASTA = pasta de instalação   $env:ETC_ZIP = zip local   $env:ETC_IDIOMA = pt | en
+#   $env:ETC_SEM_PROGRAMAS = 1 (não instala Python/ffmpeg/Node/bibliotecas)   $env:ETC_SEM_PERGUNTAS = 1   $env:ETC_SEM_ATALHOS = 1
+$PASTA = if ($env:ETC_PASTA) { $env:ETC_PASTA } else { Join-Path $env:LOCALAPPDATA 'Editor Trail Cam' }
+$SEM_PERGUNTAS = [bool]$env:ETC_SEM_PERGUNTAS
+
+# ----------------------------------------------------------------------------------------------- textos
+$script:EN = $false
+function T([string]$pt, [string]$en) { if ($script:EN) { $en } else { $pt } }
+function Linha { Write-Host ('=' * 72) -ForegroundColor DarkYellow }
+function Titulo([string]$pt, [string]$en) { Write-Host ''; Write-Host ('>> ' + (T $pt $en)) -ForegroundColor Yellow }
+function Diz([string]$pt, [string]$en) { Write-Host ('   ' + (T $pt $en)) }
+function Ok([string]$pt, [string]$en) { Write-Host ('   OK  ' + (T $pt $en)) -ForegroundColor Green }
+function Aviso([string]$pt, [string]$en) { Write-Host ('   !   ' + (T $pt $en)) -ForegroundColor DarkYellow }
+function Para([string]$pt, [string]$en) {
+    Write-Host ''; Write-Host ('   X   ' + (T $pt $en)) -ForegroundColor Red
+    Write-Host ''; Write-Host ('   ' + (T 'A instalação parou. Nada do que você já tinha foi apagado. Para tentar de novo, cole o mesmo comando:' 'Installation stopped. Nothing you already had was deleted. To try again, paste the same command:'))
+    Write-Host ('   ' + $COMANDO) -ForegroundColor Cyan
+    throw 'parou'
+}
+function Pergunta([string]$pt, [string]$en, [bool]$padraoSim = $true) {
+    if ($SEM_PERGUNTAS) { return $padraoSim }
+    $op = if ($padraoSim) { T '[S/n]' '[Y/n]' } else { T '[s/N]' '[y/N]' }
+    $r = Read-Host ('   ' + (T $pt $en) + ' ' + $op)
+    if ([string]::IsNullOrWhiteSpace($r)) { return $padraoSim }
+    return $r.Trim().ToLower().StartsWith((T 's' 'y'))
+}
+
+function AtualizaPath {
+    # programas recém-instalados entram no PATH desta janela sem precisar abrir outra
+    $m = [Environment]::GetEnvironmentVariable('Path', 'Machine'); $u = [Environment]::GetEnvironmentVariable('Path', 'User')
+    $env:Path = "$m;$u;$env:LOCALAPPDATA\Microsoft\WinGet\Links"
+}
+function Tem([string]$cmd) { [bool](Get-Command $cmd -ErrorAction SilentlyContinue) }
+function Winget([string]$id, [string]$nome, [string]$extra = '') {
+    if (-not (Tem 'winget')) {
+        Para "O Windows deste computador não tem o 'winget' (Instalador de Aplicativos), que baixa o $nome. Instale o 'Instalador de Aplicativos' pela Microsoft Store e cole o comando de novo." "This Windows has no 'winget' (App Installer), which downloads $nome. Install 'App Installer' from the Microsoft Store and paste the command again."
+    }
+    $a = @('install', '--id', $id, '-e', '--source', 'winget', '--accept-package-agreements', '--accept-source-agreements', '--silent')
+    if ($extra) { $a += $extra.Split(' ') }
+    & winget @a | Out-Host
+    AtualizaPath
+}
+function VersaoPy { try { (& py -3.13 --version 2>$null) -join '' } catch { '' } }
+
+# ----------------------------------------------------------------------------------------------- 0. idioma
+Clear-Host
+Linha
+Write-Host '   EDITOR TRAIL CAM  ·  beta' -ForegroundColor Yellow
+Linha
+if ($env:ETC_IDIOMA) { $script:EN = ($env:ETC_IDIOMA -eq 'en') }
+else {
+    Write-Host ''
+    Write-Host '   1 = Português'
+    Write-Host '   2 = English'
+    $r = Read-Host '   Idioma / Language [1]'
+    $script:EN = ($r.Trim() -eq '2')
+}
+
+try {
+    # ------------------------------------------------------------------------------------------- 1. o que vai acontecer
+    $local = Join-Path $PASTA 'versao.json'
+    $atual = if (Test-Path $local) { (Get-Content $local -Raw -Encoding UTF8 | ConvertFrom-Json).versao } else { $null }
+    if ($env:ETC_ZIP) { $nova = $null }
+    else {
+        try { $nova = Invoke-RestMethod $URL_VERSAO -UseBasicParsing }
+        catch { Para 'Não consegui falar com o GitHub. Confira a internet e tente de novo.' "I couldn't reach GitHub. Check the internet connection and try again." }
+    }
+    Write-Host ''
+    if ($atual) {
+        Diz "Editor Trail Cam já instalado nesta pasta (versão $atual):" "Editor Trail Cam is already installed in this folder (version $atual):"
+        Diz "   $PASTA" "   $PASTA"
+        if ($nova) {
+            Diz "Versão nova no GitHub: $($nova.versao)  ($($nova.data))" "New version on GitHub: $($nova.versao)  ($($nova.data))"
+            Write-Host ''
+            Write-Host ('   ' + (T 'O que mudou:' "What's new:")) -ForegroundColor Yellow
+            Write-Host ('   ' + (T $nova.novidades.pt $nova.novidades.en))
+            if ($nova.versao -eq $atual -and -not (Pergunta 'Você já tem esta versão. Instalar de novo mesmo assim (conserta arquivos faltando)?' 'You already have this version. Install it again anyway (repairs missing files)?' $false)) {
+                Write-Host ''; Ok 'Nada a fazer: o programa já está na versão mais nova.' 'Nothing to do: the program is already up to date.'
+                return
+            }
+        }
+        Write-Host ''
+        Diz 'Seus dados ficam como estão: câmeras, espécies, preferências, visual e marca do canal (pasta "Dados do usuário").' 'Your data stays as it is: cameras, species, preferences, look and channel branding ("Dados do usuário" folder).'
+    } else {
+        Diz 'Este instalador vai preparar o Editor Trail Cam neste computador. Ele explica cada passo.' 'This installer will set up Editor Trail Cam on this computer. It explains every step.'
+        if ($nova) { Diz "Versão: $($nova.versao)  ($($nova.data))" "Version: $($nova.versao)  ($($nova.data))" }
+        Diz "Pasta do programa: $PASTA" "Program folder: $PASTA"
+    }
+    Write-Host ''
+    Diz 'O que pode ser baixado (só o que faltar; tudo gratuito, das páginas oficiais):' 'What may be downloaded (only what is missing; all free, from the official sources):'
+    Diz '  • Python 3.13 ............ a linguagem em que o programa é escrito (~30 MB)' '  • Python 3.13 ............ the language the program is written in (~30 MB)'
+    Diz '  • ffmpeg ................. lê e converte os vídeos (~100 MB)' '  • ffmpeg ................. reads and converts the videos (~100 MB)'
+    Diz '  • Node.js ................ roda o HyperFrames, que anima as etiquetas (~30 MB)' '  • Node.js ................ runs HyperFrames, which animates the labels (~30 MB)'
+    Diz '  • Bibliotecas Python ..... imagens, leitura da tarja (OCR) e recorte por IA (~300 MB)' '  • Python libraries ....... images, reading the camera strip (OCR), AI cut-out (~300 MB)'
+    Diz '  • Chrome do HyperFrames .. desenha as animações (~150 MB)' "  • HyperFrames' Chrome ..... draws the animations (~150 MB)"
+    Diz '  • O programa ............. Editor Trail Cam (~90 MB)' '  • The program ............ Editor Trail Cam (~90 MB)'
+    Write-Host ''
+    Diz 'Leva de 5 a 20 minutos, conforme a internet. O Windows pode pedir permissão (botão "Sim") para o Node.js.' 'It takes 5 to 20 minutes, depending on the internet. Windows may ask for permission ("Yes") for Node.js.'
+    if (-not (Pergunta 'Continuar?' 'Continue?')) { Diz 'Cancelado. Nada foi instalado.' 'Cancelled. Nothing was installed.'; return }
+
+    # ------------------------------------------------------------------------------------------- 2. programas de apoio
+    AtualizaPath
+    if (-not $env:ETC_SEM_PROGRAMAS) {
+        Titulo '1/6  Python 3.13 — a linguagem do programa' '1/6  Python 3.13 — the program language'
+        if (VersaoPy) { Ok "já instalado ($(VersaoPy))" "already installed ($(VersaoPy))" }
+        else {
+            Diz 'Baixando e instalando o Python 3.13 (python.org)…' 'Downloading and installing Python 3.13 (python.org)…'
+            Winget 'Python.Python.3.13' 'Python 3.13' '--scope user'
+            if (-not (VersaoPy)) { Para 'O Python 3.13 não ficou disponível. Feche esta janela, abra outra e cole o comando de novo.' 'Python 3.13 is not available yet. Close this window, open a new one and paste the command again.' }
+            Ok "instalado ($(VersaoPy))" "installed ($(VersaoPy))"
+        }
+
+        Titulo '2/6  ffmpeg — lê e converte os vídeos' '2/6  ffmpeg — reads and converts the videos'
+        if ((Tem 'ffmpeg') -and (Tem 'ffprobe')) { Ok 'já instalado' 'already installed' }
+        else {
+            Diz 'Baixando e instalando o ffmpeg (gyan.dev)…' 'Downloading and installing ffmpeg (gyan.dev)…'
+            Winget 'Gyan.FFmpeg' 'ffmpeg'
+            if (-not (Tem 'ffmpeg')) { Para 'O ffmpeg não ficou disponível. Feche esta janela, abra outra e cole o comando de novo.' 'ffmpeg is not available yet. Close this window, open a new one and paste the command again.' }
+            Ok 'instalado' 'installed'
+        }
+
+        Titulo '3/6  Node.js — roda o HyperFrames (animações)' '3/6  Node.js — runs HyperFrames (animations)'
+        $nodeOk = $false
+        if (Tem 'node') { $v = (& node --version) -replace '^v', ''; $p = $v.Split('.'); $nodeOk = ([int]$p[0] -gt 22) -or ([int]$p[0] -eq 22 -and [int]$p[1] -ge 19) }
+        if ($nodeOk) { Ok "já instalado (v$v)" "already installed (v$v)" }
+        else {
+            Diz 'Baixando e instalando o Node.js LTS (nodejs.org). Se o Windows perguntar, clique em "Sim".' 'Downloading and installing Node.js LTS (nodejs.org). If Windows asks, click "Yes".'
+            Winget 'OpenJS.NodeJS.LTS' 'Node.js'
+            if (-not (Tem 'node')) { Para 'O Node.js não ficou disponível. Feche esta janela, abra outra e cole o comando de novo.' 'Node.js is not available yet. Close this window, open a new one and paste the command again.' }
+            Ok "instalado ($(& node --version))" "installed ($(& node --version))"
+        }
+    }
+
+    # ------------------------------------------------------------------------------------------- 3. o programa
+    Titulo '4/6  Editor Trail Cam — o programa' '4/6  Editor Trail Cam — the program'
+    $tmp = Join-Path $env:TEMP ('editor-trail-cam-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
+    New-Item -ItemType Directory -Force $tmp | Out-Null
+    $zip = Join-Path $tmp 'editor-trail-cam.zip'
+    if ($env:ETC_ZIP) { Copy-Item $env:ETC_ZIP $zip }
+    else {
+        Diz 'Baixando do GitHub (~90 MB)…' 'Downloading from GitHub (~90 MB)…'
+        try { Invoke-WebRequest $URL_ZIP -OutFile $zip -UseBasicParsing }
+        catch { Para 'Não consegui baixar o programa. Confira a internet e tente de novo.' "I couldn't download the program. Check the internet connection and try again." }
+    }
+    $novoDir = Join-Path $tmp 'novo'
+    Diz 'Abrindo o pacote…' 'Unpacking…'
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    [IO.Compression.ZipFile]::ExtractToDirectory($zip, $novoDir)
+    $manNovo = Get-Content (Join-Path $novoDir 'manifesto.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+    $arqNovos = @($manNovo.arquivos.PSObject.Properties.Name)
+    # confere a impressão digital de cada arquivo (download incompleto ou estragado = para antes de mexer em algo)
+    $sha = [Security.Cryptography.SHA256]::Create()
+    foreach ($f in $arqNovos) {
+        if ($f -eq 'manifesto.json') { continue }
+        $p = Join-Path $novoDir $f
+        if (-not (Test-Path -LiteralPath $p)) { Para "Pacote incompleto (falta $f). Tente de novo." "Incomplete package ($f is missing). Try again." }
+        $h = -join ($sha.ComputeHash([IO.File]::ReadAllBytes($p)) | ForEach-Object { $_.ToString('x2') })
+        if ($h -ne $manNovo.arquivos.$f) { Para "Pacote estragado ($f). Tente de novo." "Damaged package ($f). Try again." }
+    }
+    Ok "pacote conferido ($($arqNovos.Count) arquivos, versão $($manNovo.versao))" "package checked ($($arqNovos.Count) files, version $($manNovo.versao))"
+
+    New-Item -ItemType Directory -Force $PASTA | Out-Null
+    $manVelhoP = Join-Path $PASTA 'manifesto.json'
+    $arqVelhos = @()
+    if (Test-Path $manVelhoP) {
+        $manVelho = Get-Content $manVelhoP -Raw -Encoding UTF8 | ConvertFrom-Json
+        $arqVelhos = @($manVelho.arquivos.PSObject.Properties.Name)
+        # guarda a versão de agora (só os arquivos do programa) para poder voltar
+        $guarda = Join-Path $PASTA ("Versões anteriores\" + $manVelho.versao)
+        Diz "Guardando a versão $($manVelho.versao) em 'Versões anteriores'…" "Keeping version $($manVelho.versao) in 'Versões anteriores'…"
+        foreach ($f in $arqVelhos) {
+            $src = Join-Path $PASTA $f
+            if (Test-Path -LiteralPath $src) {
+                $dst = Join-Path $guarda $f
+                New-Item -ItemType Directory -Force (Split-Path $dst) | Out-Null
+                Copy-Item -LiteralPath $src -Destination $dst -Force
+            }
+        }
+        # fica só a última versão guardada (as mais antigas vão embora)
+        Get-ChildItem (Join-Path $PASTA 'Versões anteriores') -Directory | Where-Object { $_.Name -ne $manVelho.versao } | Remove-Item -Recurse -Force
+    }
+    Diz 'Copiando os arquivos do programa…' 'Copying the program files…'
+    foreach ($f in $arqNovos) {
+        if ($f.StartsWith('Dados do usu')) { continue }   # nunca: os dados da pessoa
+        $dst = Join-Path $PASTA $f
+        New-Item -ItemType Directory -Force (Split-Path $dst) | Out-Null
+        Copy-Item -LiteralPath (Join-Path $novoDir $f) -Destination $dst -Force
+    }
+    Copy-Item -LiteralPath (Join-Path $novoDir 'manifesto.json') -Destination $manVelhoP -Force   # a lista desta versão (a próxima atualização usa)
+    # arquivos que a versão nova não tem mais (só os que vieram com o programa; nada criado pela pessoa)
+    $setNovos = New-Object 'System.Collections.Generic.HashSet[string]' (, [string[]]$arqNovos)
+    foreach ($f in $arqVelhos) {
+        if (-not $setNovos.Contains($f) -and -not $f.StartsWith('Dados do usu')) {
+            $p = Join-Path $PASTA $f
+            if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Force }
+        }
+    }
+    # fontes do Windows usadas nas capas (não vêm no pacote: são da Microsoft e todo Windows já tem)
+    $fontes = Join-Path $PASTA 'Scripts de edição\Etiquetas animadas HyperFrames\assets\fonts'
+    foreach ($fn in @('impact.ttf', 'segoeuii.ttf')) {
+        $src = Join-Path $env:WINDIR "Fonts\$fn"
+        if ((Test-Path $src) -and -not (Test-Path (Join-Path $fontes $fn))) { Copy-Item $src $fontes }
+    }
+    New-Item -ItemType Directory -Force (Join-Path $PASTA 'Dados do usuário') | Out-Null
+    Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
+    Ok "programa na pasta $PASTA" "program in $PASTA"
+
+    # ------------------------------------------------------------------------------------------- 4. bibliotecas e Chrome
+    if (-not $env:ETC_SEM_PROGRAMAS) {
+        Titulo '5/6  Bibliotecas do Python — imagens, OCR da tarja e recorte por IA' '5/6  Python libraries — images, strip OCR and AI cut-out'
+        Diz 'Baixando (pode levar alguns minutos)…' 'Downloading (may take a few minutes)…'
+        & py -3.13 -m pip install --disable-pip-version-check -q -r (Join-Path $PASTA 'requisitos.txt') | Out-Host
+        if ($LASTEXITCODE) { Para 'As bibliotecas do Python não foram instaladas. Confira a internet e tente de novo.' 'The Python libraries were not installed. Check the internet connection and try again.' }
+        Ok 'instaladas' 'installed'
+
+        Titulo '6/6  Chrome do HyperFrames — desenha as animações' "6/6  HyperFrames' Chrome — draws the animations"
+        Diz 'Baixando (só na primeira vez)…' 'Downloading (first time only)…'
+        Push-Location (Join-Path $PASTA 'Scripts de edição\Etiquetas animadas HyperFrames')
+        try { & npx.cmd --yes $HF_VERSAO browser ensure | Out-Host } catch {}
+        Pop-Location
+        if ($LASTEXITCODE) { Aviso 'o Chrome do HyperFrames será baixado na primeira etiqueta nova (precisa de internet).' "HyperFrames' Chrome will be downloaded with the first new label (needs internet)." }
+        else { Ok 'pronto' 'ready' }
+    }
+
+    # ------------------------------------------------------------------------------------------- 5. atalhos
+    $abrir = Join-Path $PASTA 'Programa web\Abrir Editor Trail Cam.bat'
+    $icone = Join-Path $PASTA 'Identidade visual\Ícone do programa\Editor Trail Cam.ico'
+    $atualizar = Join-Path $PASTA 'Atualizar Editor Trail Cam.bat'
+    Set-Content -LiteralPath $atualizar -Encoding ASCII -Value @(
+        '@echo off', 'title Atualizar Editor Trail Cam',
+        "powershell -NoProfile -ExecutionPolicy Bypass -Command `"$COMANDO`"", 'pause')
+    if (-not $env:ETC_SEM_ATALHOS) {
+        $sh = New-Object -ComObject WScript.Shell
+        $menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'Editor Trail Cam'
+        New-Item -ItemType Directory -Force $menu | Out-Null
+        foreach ($l in @(@([Environment]::GetFolderPath('Desktop'), 'Editor Trail Cam', $abrir),
+                         @($menu, 'Editor Trail Cam', $abrir),
+                         @($menu, (T 'Atualizar Editor Trail Cam' 'Update Editor Trail Cam'), $atualizar))) {
+            $k = $sh.CreateShortcut((Join-Path $l[0] ($l[1] + '.lnk')))
+            $k.TargetPath = $l[2]; $k.WorkingDirectory = (Split-Path $l[2]); $k.IconLocation = $icone; $k.Save()
+        }
+        Ok 'atalho "Editor Trail Cam" na área de trabalho e no menu Iniciar' '"Editor Trail Cam" shortcut on the desktop and in the Start menu'
+    }
+
+    # ------------------------------------------------------------------------------------------- pronto
+    Write-Host ''
+    Linha
+    Write-Host ('   ' + (T "PRONTO! Editor Trail Cam $($manNovo.versao) instalado." "DONE! Editor Trail Cam $($manNovo.versao) installed.")) -ForegroundColor Green
+    Linha
+    Diz 'Para abrir: dois cliques em "Editor Trail Cam" na área de trabalho.' 'To open: double-click "Editor Trail Cam" on the desktop.'
+    Diz 'Para atualizar quando avisarem de uma versão nova: cole o mesmo comando, ou use "Atualizar Editor Trail Cam" no menu Iniciar.' "To update when you're told about a new version: paste the same command, or use 'Update Editor Trail Cam' in the Start menu."
+    if (-not $SEM_PERGUNTAS -and (Pergunta 'Abrir o programa agora?' 'Open the program now?')) { Start-Process $abrir -WorkingDirectory (Split-Path $abrir) }
+}
+catch {
+    if ($_.Exception.Message -ne 'parou') {
+        Write-Host ''
+        Write-Host ('   X   ' + (T 'Erro inesperado: ' 'Unexpected error: ') + $_.Exception.Message) -ForegroundColor Red
+        Write-Host ('   ' + (T 'Nada do que você já tinha foi apagado. Mande uma foto desta tela para quem te passou o programa.' 'Nothing you already had was deleted. Send a picture of this screen to whoever gave you the program.'))
+    }
+}
