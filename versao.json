@@ -1,8 +1,8 @@
 {
- "versao": "0.1.1",
+ "versao": "0.1.2",
  "data": "2026-12-06",
  "novidades": {
-  "pt": "Instala em C:\\Editor Trail Cam (com escolha da unidade); corrige a ficha ecológica que travava a conversão; corrige a instalação do Python e do Node.js; gavião-carijó e anta na lista padrão; encerramento travado em 13–14 s; cadastro de espécies recolhido.",
-  "en": "Installs in C:\\Editor Trail Cam (you can pick the drive); fixes the ecology card that stopped the conversion; fixes the Python and Node.js install; roadside hawk and lowland tapir in the default list; ending locked to 13–14 s; species panels collapsed."
+  "pt": "Corrige o final dos Shorts que travava num PC novo (fonte Lato).",
+  "en": "Fixes the Shorts ending that stopped on a new PC (Lato font)."
  }
 }
