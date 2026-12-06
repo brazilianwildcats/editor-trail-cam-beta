@@ -52,16 +52,45 @@ function AtualizaPath {
     $m = [Environment]::GetEnvironmentVariable('Path', 'Machine'); $u = [Environment]::GetEnvironmentVariable('Path', 'User')
     $env:Path = "$m;$u;$env:LOCALAPPDATA\Microsoft\WinGet\Links"
 }
+# roda o programa escrevendo DIRETO na janela (sem passar pelo PowerShell): assim a barra de progresso
+# do winget/pip fica numa linha só, em vez de virar uma linha nova a cada quadro (/ | \)
+function Roda([string]$exe, [string[]]$argumentos) {
+    $linha = ($argumentos | ForEach-Object { if ($_ -match '[\s"]') { '"' + ($_ -replace '"', '\"') + '"' } else { $_ } }) -join ' '
+    $pr = Start-Process -FilePath $exe -ArgumentList $linha -NoNewWindow -Wait -PassThru
+    $pr.ExitCode
+}
 function Tem([string]$cmd) { [bool](Get-Command $cmd -ErrorAction SilentlyContinue) }
-function InstalaComWinget([string]$id, [string]$nome, [string]$extra = '') {
+# o Windows só deixa uma instalação (MSI) por vez: com outra em andamento (Windows Update, tentativa anterior),
+# o instalador do Node para com o erro 1618. Espera ela terminar (até 15 min) antes de começar.
+function OutraInstalacao {
+    try { $m = [System.Threading.Mutex]::OpenExisting('Global\_MSIExecute'); $m.Dispose(); $true }
+    catch [System.Threading.WaitHandleCannotBeOpenedException] { $false }
+    catch { $true }
+}
+function EsperaOutraInstalacao {
+    if (-not (OutraInstalacao)) { return }
+    Aviso 'O Windows está terminando outra instalação (talvez uma atualização). Esperando ela acabar…' 'Windows is finishing another installation (maybe an update). Waiting for it to end…'
+    $fim = (Get-Date).AddMinutes(15)
+    while ((OutraInstalacao) -and (Get-Date) -lt $fim) { Write-Host '.' -NoNewline; Start-Sleep -Seconds 10 }
+    Write-Host ''
+}
+function InstalaComWinget([string]$id, [string]$nome, [string]$extra = '', [scriptblock]$pronto = { $true }) {
     # o nome da função NÃO pode ser 'Winget': no PowerShell a função vale antes do programa e chamaria a si mesma
     if (-not (Get-Command 'winget.exe' -CommandType Application -ErrorAction SilentlyContinue)) {
         Para "O Windows deste computador não tem o 'winget' (Instalador de Aplicativos), que baixa o $nome. Instale o 'Instalador de Aplicativos' pela Microsoft Store e cole o comando de novo." "This Windows has no 'winget' (App Installer), which downloads $nome. Install 'App Installer' from the Microsoft Store and paste the command again."
     }
     $a = @('install', '--id', $id, '-e', '--source', 'winget', '--accept-package-agreements', '--accept-source-agreements', '--silent')
     if ($extra) { $a += $extra.Split(' ') }
-    & winget.exe @a | Out-Host
-    AtualizaPath
+    for ($tentativa = 1; $tentativa -le 3; $tentativa++) {
+        EsperaOutraInstalacao
+        [void](Roda 'winget.exe' $a)
+        AtualizaPath
+        if (& $pronto) { return }
+        if ($tentativa -lt 3) {
+            Aviso "O $nome ainda não ficou pronto. Tentando de novo em 30 segundos ($($tentativa + 1) de 3)…" "$nome is not ready yet. Trying again in 30 seconds ($($tentativa + 1) of 3)…"
+            Start-Sleep -Seconds 30
+        }
+    }
 }
 function VersaoPy { try { (& py -3.13 --version 2>$null) -join '' } catch { '' } }
 
@@ -128,7 +157,7 @@ try {
         if (VersaoPy) { Ok "já instalado ($(VersaoPy))" "already installed ($(VersaoPy))" }
         else {
             Diz 'Baixando e instalando o Python 3.13 (python.org)…' 'Downloading and installing Python 3.13 (python.org)…'
-            InstalaComWinget 'Python.Python.3.13' 'Python 3.13' '--scope user'
+            InstalaComWinget 'Python.Python.3.13' 'Python 3.13' '--scope user' { [bool](VersaoPy) }
             if (-not (VersaoPy)) { Para 'O Python 3.13 não ficou disponível. Feche esta janela, abra outra e cole o comando de novo.' 'Python 3.13 is not available yet. Close this window, open a new one and paste the command again.' }
             Ok "instalado ($(VersaoPy))" "installed ($(VersaoPy))"
         }
@@ -137,7 +166,7 @@ try {
         if ((Tem 'ffmpeg') -and (Tem 'ffprobe')) { Ok 'já instalado' 'already installed' }
         else {
             Diz 'Baixando e instalando o ffmpeg (gyan.dev)…' 'Downloading and installing ffmpeg (gyan.dev)…'
-            InstalaComWinget 'Gyan.FFmpeg' 'ffmpeg'
+            InstalaComWinget 'Gyan.FFmpeg' 'ffmpeg' '' { (Tem 'ffmpeg') -and (Tem 'ffprobe') }
             if (-not (Tem 'ffmpeg')) { Para 'O ffmpeg não ficou disponível. Feche esta janela, abra outra e cole o comando de novo.' 'ffmpeg is not available yet. Close this window, open a new one and paste the command again.' }
             Ok 'instalado' 'installed'
         }
@@ -148,7 +177,7 @@ try {
         if ($nodeOk) { Ok "já instalado (v$v)" "already installed (v$v)" }
         else {
             Diz 'Baixando e instalando o Node.js LTS (nodejs.org). Se o Windows perguntar, clique em "Sim".' 'Downloading and installing Node.js LTS (nodejs.org). If Windows asks, click "Yes".'
-            InstalaComWinget 'OpenJS.NodeJS.LTS' 'Node.js'
+            InstalaComWinget 'OpenJS.NodeJS.LTS' 'Node.js' '' { Tem 'node' }
             if (-not (Tem 'node')) { Para 'O Node.js não ficou disponível. Feche esta janela, abra outra e cole o comando de novo.' 'Node.js is not available yet. Close this window, open a new one and paste the command again.' }
             Ok "instalado ($(& node --version))" "installed ($(& node --version))"
         }
@@ -232,14 +261,14 @@ try {
     if (-not $env:ETC_SEM_PROGRAMAS) {
         Titulo '5/6  Bibliotecas do Python — imagens, OCR da tarja e recorte por IA' '5/6  Python libraries — images, strip OCR and AI cut-out'
         Diz 'Baixando (pode levar alguns minutos)…' 'Downloading (may take a few minutes)…'
-        & py -3.13 -m pip install --disable-pip-version-check -q -r (Join-Path $PASTA 'requisitos.txt') | Out-Host
+        [void](Roda 'py' @('-3.13', '-m', 'pip', 'install', '--disable-pip-version-check', '--progress-bar', 'on', '-r', (Join-Path $PASTA 'requisitos.txt')))
         if ($LASTEXITCODE) { Para 'As bibliotecas do Python não foram instaladas. Confira a internet e tente de novo.' 'The Python libraries were not installed. Check the internet connection and try again.' }
         Ok 'instaladas' 'installed'
 
         Titulo '6/6  Chrome do HyperFrames — desenha as animações' "6/6  HyperFrames' Chrome — draws the animations"
         Diz 'Baixando (só na primeira vez)…' 'Downloading (first time only)…'
         Push-Location (Join-Path $PASTA 'Scripts de edição\Etiquetas animadas HyperFrames')
-        try { & npx.cmd --yes $HF_VERSAO browser ensure | Out-Host } catch {}
+        try { [void](Roda 'npx.cmd' @('--yes', $HF_VERSAO, 'browser', 'ensure')) } catch {}
         Pop-Location
         if ($LASTEXITCODE) { Aviso 'o Chrome do HyperFrames será baixado na primeira etiqueta nova (precisa de internet).' "HyperFrames' Chrome will be downloaded with the first new label (needs internet)." }
         else { Ok 'pronto' 'ready' }
