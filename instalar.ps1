@@ -4,7 +4,7 @@
 #  Para instalar OU atualizar, cole no PowerShell:         To install OR update, paste into PowerShell:
 #     irm https://raw.githubusercontent.com/brazilianwildcats/editor-trail-cam-beta/main/instalar.ps1 | iex
 #
-#  Instala em %LOCALAPPDATA%\Editor Trail Cam (sem precisar de administrador). Na atualização, troca só
+#  Instala em C:\Editor Trail Cam (ou noutra unidade que a pessoa escolher; sem administrador). Na atualização, troca só
 #  os arquivos do programa: a pasta "Dados do usuário" (câmeras, espécies, preferências, marca) nunca é tocada,
 #  e a versão anterior fica guardada em "Versões anteriores".
 # =====================================================================================================
@@ -22,8 +22,10 @@ $HF_VERSAO = 'hyperframes@0.9.104'
 # para testar sem a internet / noutra pasta (uso do autor):
 #   $env:ETC_PASTA = pasta de instalação   $env:ETC_ZIP = zip local   $env:ETC_IDIOMA = pt | en
 #   $env:ETC_SEM_PROGRAMAS = 1 (não instala Python/ffmpeg/Node/bibliotecas)   $env:ETC_SEM_PERGUNTAS = 1   $env:ETC_SEM_ATALHOS = 1
-$PASTA = if ($env:ETC_PASTA) { $env:ETC_PASTA } else { Join-Path $env:LOCALAPPDATA 'Editor Trail Cam' }
 $SEM_PERGUNTAS = [bool]$env:ETC_SEM_PERGUNTAS
+$REG = 'HKCU:\Software\Editor Trail Cam'                          # onde ficou instalado (para a atualização achar)
+$PASTA_ANTIGA = Join-Path $env:LOCALAPPDATA 'Editor Trail Cam'     # versão 0.1.0 instalava aqui
+$ESPACO_GB = 3                                                      # programa + peças prontas + edições
 
 # ----------------------------------------------------------------------------------------------- textos
 $script:EN = $false
@@ -92,6 +94,41 @@ function InstalaComWinget([string]$id, [string]$nome, [string]$extra = '', [scri
         }
     }
 }
+# pasta de uma instalação que já existe: a anotada no registro (ou a de teste); nenhuma = instalação nova
+function PastaInstalada {
+    if ($env:ETC_PASTA) { if (Test-Path (Join-Path $env:ETC_PASTA 'versao.json')) { return $env:ETC_PASTA } else { return $null } }
+    try { $p = (Get-ItemProperty -Path $REG -Name 'Pasta' -ErrorAction Stop).Pasta } catch { $p = $null }
+    if ($p -and (Test-Path (Join-Path $p 'versao.json'))) { return $p }
+    return $null
+}
+# instalação nova (06/12/2026): C:\Editor Trail Cam por padrão; a pessoa pode escolher outra unidade pelo número
+function EscolhePasta {
+    if ($env:ETC_PASTA) { New-Item -ItemType Directory -Force $env:ETC_PASTA | Out-Null; return $env:ETC_PASTA }
+    $uns = @(Get-CimInstance Win32_LogicalDisk -Filter 'DriveType=3' | Sort-Object DeviceID)
+    $livre = { param($d) [math]::Round($d.FreeSpace / 1GB, 1) }
+    $boas = @($uns | Where-Object { (& $livre $_) -ge $ESPACO_GB })
+    if (-not $boas) { Para "Nenhuma unidade tem $ESPACO_GB GB livres para o programa. Libere espaço e cole o comando de novo." "No drive has $ESPACO_GB GB free for the program. Free up some space and paste the command again." }
+    $sug = $boas | Where-Object { $_.DeviceID -eq 'C:' } | Select-Object -First 1
+    if (-not $sug) { $sug = $boas | Sort-Object FreeSpace -Descending | Select-Object -First 1 }
+    $n = [array]::IndexOf($boas, $sug) + 1
+    if ($boas.Count -gt 1 -and -not $SEM_PERGUNTAS) {
+        Write-Host ''
+        Diz 'Em qual unidade instalar? (precisa de uns 3 GB livres)' 'Which drive should it go on? (needs about 3 GB free)'
+        for ($k = 0; $k -lt $boas.Count; $k++) {
+            $d = $boas[$k]; $nome = if ($d.VolumeName) { " ($($d.VolumeName))" } else { '' }
+            $marca = if ($d -eq $sug) { T '   <- sugerida' '   <- suggested' } else { '' }
+            Diz "  $($k + 1) = $($d.DeviceID)\Editor Trail Cam$nome · $(& $livre $d) GB livres$marca" "  $($k + 1) = $($d.DeviceID)\Editor Trail Cam$nome · $(& $livre $d) GB free$marca"
+        }
+        $r = (Read-Host ('   ' + (T "Número da unidade [$n]" "Drive number [$n]"))).Trim()
+        if ($r -match '^\d+$' -and [int]$r -ge 1 -and [int]$r -le $boas.Count) { $n = [int]$r }
+    }
+    $pasta = Join-Path ($boas[$n - 1].DeviceID + '\') 'Editor Trail Cam'
+    try {   # confere se dá para gravar ali (sem administrador)
+        New-Item -ItemType Directory -Force $pasta | Out-Null
+        $t = Join-Path $pasta '.teste'; Set-Content -LiteralPath $t -Value 'ok'; Remove-Item -LiteralPath $t -Force
+    } catch { Para "Não consegui criar a pasta $pasta. Escolha outra unidade (cole o comando de novo)." "I couldn't create the folder $pasta. Choose another drive (paste the command again)." }
+    return $pasta
+}
 function VersaoPy { try { (& py -3.13 --version 2>$null) -join '' } catch { '' } }
 
 # ----------------------------------------------------------------------------------------------- 0. idioma
@@ -110,8 +147,8 @@ else {
 
 try {
     # ------------------------------------------------------------------------------------------- 1. o que vai acontecer
-    $local = Join-Path $PASTA 'versao.json'
-    $atual = if (Test-Path $local) { (Get-Content $local -Raw -Encoding UTF8 | ConvertFrom-Json).versao } else { $null }
+    $PASTA = PastaInstalada
+    $atual = if ($PASTA) { (Get-Content (Join-Path $PASTA 'versao.json') -Raw -Encoding UTF8 | ConvertFrom-Json).versao } else { $null }
     if ($env:ETC_ZIP) { $nova = $null }
     else {
         try { $nova = Invoke-RestMethod $URL_VERSAO -UseBasicParsing }
@@ -136,6 +173,7 @@ try {
     } else {
         Diz 'Este instalador vai preparar o Editor Trail Cam neste computador. Ele explica cada passo.' 'This installer will set up Editor Trail Cam on this computer. It explains every step.'
         if ($nova) { Diz "Versão: $($nova.versao)  ($($nova.data))" "Version: $($nova.versao)  ($($nova.data))" }
+        $PASTA = EscolhePasta
         Diz "Pasta do programa: $PASTA" "Program folder: $PASTA"
     }
     Write-Host ''
@@ -253,7 +291,14 @@ try {
         $src = Join-Path $env:WINDIR "Fonts\$fn"
         if ((Test-Path $src) -and -not (Test-Path (Join-Path $fontes $fn))) { Copy-Item $src $fontes }
     }
-    New-Item -ItemType Directory -Force (Join-Path $PASTA 'Dados do usuário') | Out-Null
+    $dadosNovos = Join-Path $PASTA 'Dados do usuário'
+    $dadosVelhos = Join-Path $PASTA_ANTIGA 'Dados do usuário'
+    if (-not (Test-Path $dadosNovos) -and (Test-Path $dadosVelhos) -and $PASTA -ne $PASTA_ANTIGA) {   # quem tinha a 0.1.0
+        Copy-Item -LiteralPath $dadosVelhos -Destination $dadosNovos -Recurse
+        Ok "seus dados da instalação antiga foram copiados (a pasta antiga ficou como estava: $PASTA_ANTIGA)" "your data from the old install was copied (the old folder was left as it was: $PASTA_ANTIGA)"
+    }
+    New-Item -ItemType Directory -Force $dadosNovos | Out-Null
+    if (-not $env:ETC_PASTA) { New-Item -Path $REG -Force | Out-Null; Set-ItemProperty -Path $REG -Name 'Pasta' -Value $PASTA }
     Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
     Ok "programa na pasta $PASTA" "program in $PASTA"
 
