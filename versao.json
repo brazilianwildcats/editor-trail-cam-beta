@@ -1,8 +1,8 @@
 {
- "versao": "0.1.2",
+ "versao": "0.1.3",
  "data": "2026-12-06",
  "novidades": {
-  "pt": "Corrige o final dos Shorts que travava num PC novo (fonte Lato).",
-  "en": "Fixes the Shorts ending that stopped on a new PC (Lato font)."
+  "pt": "Se a conversão parar nos Shorts, converter de novo faz só os Shorts (o vídeo principal pronto é reaproveitado).",
+  "en": "If the conversion stops at the Shorts, converting again makes only the Shorts (the finished main video is reused)."
  }
 }
