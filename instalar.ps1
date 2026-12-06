@@ -53,13 +53,14 @@ function AtualizaPath {
     $env:Path = "$m;$u;$env:LOCALAPPDATA\Microsoft\WinGet\Links"
 }
 function Tem([string]$cmd) { [bool](Get-Command $cmd -ErrorAction SilentlyContinue) }
-function Winget([string]$id, [string]$nome, [string]$extra = '') {
-    if (-not (Tem 'winget')) {
+function InstalaComWinget([string]$id, [string]$nome, [string]$extra = '') {
+    # o nome da função NÃO pode ser 'Winget': no PowerShell a função vale antes do programa e chamaria a si mesma
+    if (-not (Get-Command 'winget.exe' -CommandType Application -ErrorAction SilentlyContinue)) {
         Para "O Windows deste computador não tem o 'winget' (Instalador de Aplicativos), que baixa o $nome. Instale o 'Instalador de Aplicativos' pela Microsoft Store e cole o comando de novo." "This Windows has no 'winget' (App Installer), which downloads $nome. Install 'App Installer' from the Microsoft Store and paste the command again."
     }
     $a = @('install', '--id', $id, '-e', '--source', 'winget', '--accept-package-agreements', '--accept-source-agreements', '--silent')
     if ($extra) { $a += $extra.Split(' ') }
-    & winget @a | Out-Host
+    & winget.exe @a | Out-Host
     AtualizaPath
 }
 function VersaoPy { try { (& py -3.13 --version 2>$null) -join '' } catch { '' } }
@@ -92,7 +93,7 @@ try {
         Diz "Editor Trail Cam já instalado nesta pasta (versão $atual):" "Editor Trail Cam is already installed in this folder (version $atual):"
         Diz "   $PASTA" "   $PASTA"
         if ($nova) {
-            Diz "Versão nova no GitHub: $($nova.versao)  ($($nova.data))" "New version on GitHub: $($nova.versao)  ($($nova.data))"
+            Diz "Versão no GitHub: $($nova.versao)  ($($nova.data))" "Version on GitHub: $($nova.versao)  ($($nova.data))"
             Write-Host ''
             Write-Host ('   ' + (T 'O que mudou:' "What's new:")) -ForegroundColor Yellow
             Write-Host ('   ' + (T $nova.novidades.pt $nova.novidades.en))
@@ -127,7 +128,7 @@ try {
         if (VersaoPy) { Ok "já instalado ($(VersaoPy))" "already installed ($(VersaoPy))" }
         else {
             Diz 'Baixando e instalando o Python 3.13 (python.org)…' 'Downloading and installing Python 3.13 (python.org)…'
-            Winget 'Python.Python.3.13' 'Python 3.13' '--scope user'
+            InstalaComWinget 'Python.Python.3.13' 'Python 3.13' '--scope user'
             if (-not (VersaoPy)) { Para 'O Python 3.13 não ficou disponível. Feche esta janela, abra outra e cole o comando de novo.' 'Python 3.13 is not available yet. Close this window, open a new one and paste the command again.' }
             Ok "instalado ($(VersaoPy))" "installed ($(VersaoPy))"
         }
@@ -136,7 +137,7 @@ try {
         if ((Tem 'ffmpeg') -and (Tem 'ffprobe')) { Ok 'já instalado' 'already installed' }
         else {
             Diz 'Baixando e instalando o ffmpeg (gyan.dev)…' 'Downloading and installing ffmpeg (gyan.dev)…'
-            Winget 'Gyan.FFmpeg' 'ffmpeg'
+            InstalaComWinget 'Gyan.FFmpeg' 'ffmpeg'
             if (-not (Tem 'ffmpeg')) { Para 'O ffmpeg não ficou disponível. Feche esta janela, abra outra e cole o comando de novo.' 'ffmpeg is not available yet. Close this window, open a new one and paste the command again.' }
             Ok 'instalado' 'installed'
         }
@@ -147,7 +148,7 @@ try {
         if ($nodeOk) { Ok "já instalado (v$v)" "already installed (v$v)" }
         else {
             Diz 'Baixando e instalando o Node.js LTS (nodejs.org). Se o Windows perguntar, clique em "Sim".' 'Downloading and installing Node.js LTS (nodejs.org). If Windows asks, click "Yes".'
-            Winget 'OpenJS.NodeJS.LTS' 'Node.js'
+            InstalaComWinget 'OpenJS.NodeJS.LTS' 'Node.js'
             if (-not (Tem 'node')) { Para 'O Node.js não ficou disponível. Feche esta janela, abra outra e cole o comando de novo.' 'Node.js is not available yet. Close this window, open a new one and paste the command again.' }
             Ok "instalado ($(& node --version))" "installed ($(& node --version))"
         }
