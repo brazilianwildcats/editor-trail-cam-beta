@@ -1,8 +1,8 @@
 {
- "versao": "0.1.4",
+ "versao": "0.1.5",
  "data": "2026-12-07",
  "novidades": {
-  "pt": "Visual do canal com as melhorias do WildTag Studio (animação sem internet, tamanho no vídeo, ajuste fino, personalizar peça por peça, correções do desenho); busca de espécies no iNaturalist funcionando em Windows novo (certificados próprios).",
-  "en": "Channel look with the WildTag Studio improvements (offline animation, size on video, fine tuning, piece-by-piece customizing, drawing fixes); iNaturalist species search now works on a fresh Windows (bundled certificates)."
+  "pt": "Zoom com começo e zoom out marcados: no player da tela 3, escolha onde o zoom começa e, se quiser, onde volta ao quadro inteiro (marcas arrastáveis na linha do tempo).",
+  "en": "Zoom with marked start and zoom out: in the screen 3 player, choose where the zoom starts and, if you like, where it goes back to the full frame (draggable marks on the timeline)."
  }
 }
