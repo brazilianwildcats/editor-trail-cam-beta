@@ -1,6 +1,6 @@
 # Editor Trail Cam · beta
 
-**Português** · [English](#english)
+**Português** · [English](#english) · [Deutsch](#deutsch)
 
 Programa para editar os vídeos da sua câmera de trilha: etiqueta animada de cada espécie, contador de registros, "no dia seguinte", ficha ecológica, encerramento, capa e Shorts para o YouTube.
 
@@ -41,3 +41,25 @@ irm https://raw.githubusercontent.com/brazilianwildcats/editor-trail-cam-beta/ma
 ### Update
 
 When we tell you about a new version, paste **the same command** again (or use "Update Editor Trail Cam" in the Start menu). It only replaces the program files: your cameras, species, preferences and look stay as they are.
+
+---
+
+## Deutsch
+
+Ein Programm zum Schneiden Ihrer Wildkamera-Videos: animierte Arteinblendung, Aufnahmezähler, "am nächsten Tag", ökologischer Steckbrief, Abspann, Vorschaubild und YouTube Shorts.
+
+### Installieren (Windows 10 oder 11)
+
+1. Öffnen Sie **PowerShell**: Klicken Sie auf das Startmenü, tippen Sie `PowerShell` und drücken Sie Enter.
+2. Kopieren Sie die Zeile unten, fügen Sie sie in das blaue Fenster ein (Rechtsklick fügt ein) und drücken Sie Enter:
+
+```powershell
+irm https://raw.githubusercontent.com/brazilianwildcats/editor-trail-cam-beta/main/instalar.ps1 | iex
+```
+
+3. Wählen Sie die Sprache (3 = Deutsch) und folgen Sie den Hinweisen. Das Installationsprogramm erklärt alles, was es herunterlädt, und wofür. Es dauert 5 bis 20 Minuten.
+4. Am Ende erscheint die Verknüpfung **Editor Trail Cam** auf dem Desktop.
+
+### Aktualisieren
+
+Wenn wir eine neue Version ankündigen, fügen Sie **denselben Befehl** erneut ein (oder verwenden Sie "Editor Trail Cam aktualisieren" im Startmenü). Es werden nur die Programmdateien ersetzt: Ihre Kameras, Arten, Einstellungen und das Aussehen bleiben, wie sie sind.

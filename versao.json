@@ -1,8 +1,9 @@
 {
- "versao": "0.1.5",
- "data": "2026-12-07",
+ "versao": "0.1.6",
+ "data": "2026-12-08",
  "novidades": {
-  "pt": "Zoom com começo e zoom out marcados: no player da tela 3, escolha onde o zoom começa e, se quiser, onde volta ao quadro inteiro (marcas arrastáveis na linha do tempo).",
-  "en": "Zoom with marked start and zoom out: in the screen 3 player, choose where the zoom starts and, if you like, where it goes back to the full frame (draggable marks on the timeline)."
+  "pt": "Programa, vídeo e textos do YouTube também em alemão (escolha Deutsch no topo do programa). A sugestão de câmera agora sai no idioma do programa.",
+  "en": "Program, video and YouTube texts now also in German (choose Deutsch at the top of the program). The camera suggestion now follows the program language.",
+  "de": "Programm, Video und YouTube-Texte jetzt auch auf Deutsch (oben im Programm Deutsch wählen). Der Kameravorschlag erscheint jetzt in der Sprache des Programms."
  }
 }
