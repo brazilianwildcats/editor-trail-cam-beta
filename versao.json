@@ -1,9 +1,9 @@
 {
- "versao": "0.1.6",
+ "versao": "0.1.7",
  "data": "2026-12-08",
  "novidades": {
-  "pt": "Programa, vídeo e textos do YouTube também em alemão (escolha Deutsch no topo do programa). A sugestão de câmera agora sai no idioma do programa.",
-  "en": "Program, video and YouTube texts now also in German (choose Deutsch at the top of the program). The camera suggestion now follows the program language.",
-  "de": "Programm, Video und YouTube-Texte jetzt auch auf Deutsch (oben im Programm Deutsch wählen). Der Kameravorschlag erscheint jetzt in der Sprache des Programms."
+  "pt": "Correção: a conversão não para mais com 'Faltou memória' em vídeos longos (som montado à parte e vídeo desenhado grupo por grupo; usa bem menos memória).",
+  "en": "Fix: conversion no longer stops with 'Out of memory' on long videos (audio built separately and video drawn group by group; uses much less memory).",
+  "de": "Korrektur: Die Umwandlung bricht bei langen Videos nicht mehr mit 'Zu wenig Arbeitsspeicher' ab (Ton wird separat erstellt, Video gruppenweise gerendert; braucht viel weniger Speicher)."
  }
 }
