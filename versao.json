@@ -1,9 +1,9 @@
 {
- "versao": "0.1.7",
+ "versao": "0.1.8",
  "data": "2026-12-08",
  "novidades": {
-  "pt": "Correção: a conversão não para mais com 'Faltou memória' em vídeos longos (som montado à parte e vídeo desenhado grupo por grupo; usa bem menos memória).",
-  "en": "Fix: conversion no longer stops with 'Out of memory' on long videos (audio built separately and video drawn group by group; uses much less memory).",
-  "de": "Korrektur: Die Umwandlung bricht bei langen Videos nicht mehr mit 'Zu wenig Arbeitsspeicher' ab (Ton wird separat erstellt, Video gruppenweise gerendert; braucht viel weniger Speicher)."
+  "pt": "Conversão mais leve: etiquetas e avisos guardados recortados (ocupam ~1/4 do disco), metade da memória e mais rápida; a cor do vídeo fica igual à da câmera. A moldura do zoom agora pode ser arrastada para ajustar o lugar.",
+  "en": "Lighter conversion: labels and notices stored cropped (about 1/4 of the disk space), half the memory and faster; the video keeps the camera's original colors. The zoom frame can now be dragged to adjust its position.",
+  "de": "Leichtere Umwandlung: Labels und Hinweise werden zugeschnitten gespeichert (etwa 1/4 des Speicherplatzes), halber Arbeitsspeicher und schneller; das Video behält die Originalfarben der Kamera. Der Zoom-Rahmen lässt sich jetzt verschieben, um die Position anzupassen."
  }
 }
