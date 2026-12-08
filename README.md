@@ -4,6 +4,9 @@
 
 Programa para editar os vídeos da sua câmera de trilha: etiqueta animada de cada espécie, contador de registros, "no dia seguinte", ficha ecológica, encerramento, capa e Shorts para o YouTube.
 
+> [!WARNING]
+> **Versão beta:** o programa ainda está em teste e pode apresentar erros (bugs). Se algo der errado, mande uma foto da tela e conte o que você estava fazendo. Seus vídeos originais nunca são alterados.
+
 ## Instalar (Windows 10 ou 11)
 
 1. Abra o **PowerShell**: clique no menu Iniciar, digite `PowerShell` e aperte Enter.
@@ -26,6 +29,9 @@ Quando avisarmos que saiu uma versão nova, cole **o mesmo comando** de novo (ou
 
 A program to edit your trail camera videos: animated species label, clip counter, "next day", ecology card, ending, thumbnail and YouTube Shorts.
 
+> [!WARNING]
+> **Beta version:** the program is still being tested and may have bugs. If something goes wrong, send a picture of the screen and tell us what you were doing. Your original videos are never changed.
+
 ### Install (Windows 10 or 11)
 
 1. Open **PowerShell**: click the Start menu, type `PowerShell` and press Enter.
@@ -47,6 +53,9 @@ When we tell you about a new version, paste **the same command** again (or use "
 ## Deutsch
 
 Ein Programm zum Schneiden Ihrer Wildkamera-Videos: animierte Arteinblendung, Aufnahmezähler, "am nächsten Tag", ökologischer Steckbrief, Abspann, Vorschaubild und YouTube Shorts.
+
+> [!WARNING]
+> **Beta-Version:** Das Programm wird noch getestet und kann Fehler (Bugs) enthalten. Wenn etwas schiefgeht, schicken Sie ein Foto des Bildschirms und beschreiben Sie, was Sie gerade gemacht haben. Ihre Originalvideos werden nie verändert.
 
 ### Installieren (Windows 10 oder 11)
 
