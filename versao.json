@@ -1,9 +1,9 @@
 {
- "versao": "0.1.8",
- "data": "2026-12-08",
+ "versao": "0.1.9",
+ "data": "2026-12-10",
  "novidades": {
-  "pt": "Conversão mais leve: etiquetas e avisos guardados recortados (ocupam ~1/4 do disco), metade da memória e mais rápida; a cor do vídeo fica igual à da câmera. A moldura do zoom agora pode ser arrastada para ajustar o lugar.",
-  "en": "Lighter conversion: labels and notices stored cropped (about 1/4 of the disk space), half the memory and faster; the video keeps the camera's original colors. The zoom frame can now be dragged to adjust its position.",
-  "de": "Leichtere Umwandlung: Labels und Hinweise werden zugeschnitten gespeichert (etwa 1/4 des Speicherplatzes), halber Arbeitsspeicher und schneller; das Video behält die Originalfarben der Kamera. Der Zoom-Rahmen lässt sich jetzt verschieben, um die Position anzupassen."
+  "pt": "Nova 2ª intro com o período dos registros (datas, dias e disparos), que pode ser desligada na tela 4. Intro da câmera com 10 s e o formato da gravação original. Browning HP5 e HP5 Ultra agora são câmeras separadas. Correções: erro 'inflate returned error -3' na conversão, vídeo sem nenhuma espécie e nova conversão refazendo o vídeo principal em vez de seguir para os Shorts.",
+  "en": "New 2nd intro showing the recording period (dates, days and triggers), which can be turned off on screen 4. Camera intro is now 10 s and shows the original recording format. Browning HP5 and HP5 Ultra are now separate cameras. Fixes: 'inflate returned error -3' during conversion, videos with no species, and converting again remaking the main video instead of going on to the Shorts.",
+  "de": "Neues 2. Intro mit dem Aufnahmezeitraum (Daten, Tage und Auslösungen), auf Bildschirm 4 abschaltbar. Das Kamera-Intro dauert jetzt 10 s und zeigt das Originalformat der Aufnahme. Browning HP5 und HP5 Ultra sind jetzt getrennte Kameras. Korrekturen: Fehler 'inflate returned error -3' bei der Umwandlung, Videos ohne Art und erneutes Umwandeln, das das Hauptvideo neu erstellte statt mit den Shorts weiterzumachen."
  }
 }
