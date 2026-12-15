@@ -279,8 +279,8 @@ try {
                 Copy-Item -LiteralPath $src -Destination $dst -Force
             }
         }
-        # fica só a última versão guardada (as mais antigas vão embora)
-        Get-ChildItem (Join-Path $PASTA 'Versões anteriores') -Directory | Where-Object { $_.Name -ne $manVelho.versao } | Remove-Item -Recurse -Force
+        # fica só a última versão guardada; só apaga pastas com nome de versão (o que a pessoa puser ali fica)
+        Get-ChildItem (Join-Path $PASTA 'Versões anteriores') -Directory | Where-Object { $_.Name -match '^\d+\.\d+\.\d+$' -and $_.Name -ne $manVelho.versao } | Remove-Item -Recurse -Force
     }
     Diz 'Copiando os arquivos do programa…' 'Copying the program files…' 'Programmdateien werden kopiert…'
     foreach ($f in $arqNovos) {

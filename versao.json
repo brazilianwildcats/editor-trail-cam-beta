@@ -1,9 +1,9 @@
 {
- "versao": "0.1.12",
+ "versao": "0.1.13",
  "data": "2026-12-15",
  "novidades": {
-  "pt": "No encerramento, os selos das espécies agora usam o desenho do tema escolhido em 'Etiquetas e cores' (formato, ícone e cores). A etapa 6 ficou com nome mais curto em inglês e alemão.",
-  "en": "In the ending, the species badges now use the design of the theme chosen in 'Labels and colors' (shape, icon and colors). Step 6 now has a shorter name in English and German.",
-  "de": "Im Abspann verwenden die Art-Siegel jetzt das Design des unter 'Etiketten und Farben' gewählten Themas (Form, Symbol und Farben). Schritt 6 hat in Englisch und Deutsch einen kürzeren Namen."
+  "pt": "Mais segurança: o programa só aceita comandos da própria página. Converter de novo não substitui mais o vídeo anterior (o novo sai com (2), (3)…). A atualização não apaga pastas suas em 'Versões anteriores'. No encerramento, os nomes dos animais ficaram mais limpos. Incluídos a câmera Spypoint FORCE-24 e os formatos 1440p 25 fps e 4K 30 fps.",
+  "en": "More security: the program only accepts commands from its own page. Converting again no longer replaces the previous video (the new one is saved as (2), (3)…). Updating no longer deletes your own folders in 'Versões anteriores'. Animal names in the ending look cleaner. Added the Spypoint FORCE-24 camera and the 1440p 25 fps and 4K 30 fps formats.",
+  "de": "Mehr Sicherheit: Das Programm nimmt Befehle nur noch von seiner eigenen Seite an. Erneutes Konvertieren ersetzt das vorherige Video nicht mehr (das neue wird als (2), (3)… gespeichert). Beim Aktualisieren werden eigene Ordner in 'Versões anteriores' nicht mehr gelöscht. Die Tiernamen im Abspann sehen klarer aus. Neu: die Kamera Spypoint FORCE-24 und die Formate 1440p 25 fps und 4K 30 fps."
  }
 }
