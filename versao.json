@@ -1,9 +1,9 @@
 {
- "versao": "0.1.11",
+ "versao": "0.1.12",
  "data": "2026-12-15",
  "novidades": {
-  "pt": "Aviso de versão nova dentro do programa, com o que mudou e botão para atualizar. O programa só consulta o GitHub para isso.",
-  "en": "In-program notice when a new version is out, with what changed and an update button. The program only asks GitHub for this.",
-  "de": "Hinweis im Programm, wenn eine neue Version erscheint, mit den Neuerungen und einem Knopf zum Aktualisieren. Das Programm fragt dafür nur GitHub."
+  "pt": "No encerramento, os selos das espécies agora usam o desenho do tema escolhido em 'Etiquetas e cores' (formato, ícone e cores). A etapa 6 ficou com nome mais curto em inglês e alemão.",
+  "en": "In the ending, the species badges now use the design of the theme chosen in 'Labels and colors' (shape, icon and colors). Step 6 now has a shorter name in English and German.",
+  "de": "Im Abspann verwenden die Art-Siegel jetzt das Design des unter 'Etiketten und Farben' gewählten Themas (Form, Symbol und Farben). Schritt 6 hat in Englisch und Deutsch einen kürzeren Namen."
  }
 }
