@@ -7,6 +7,30 @@ Programa para editar os vídeos da sua câmera de trilha: etiqueta animada de ca
 > [!WARNING]
 > **Versão beta:** o programa ainda está em teste e pode apresentar erros (bugs). Se algo der errado, mande uma foto da tela e conte o que você estava fazendo. Seus vídeos originais nunca são alterados.
 
+**Quer ver antes?** Abra a [demonstração online](https://brazilianwildcats.github.io/editor-trail-cam-demo/): as telas do programa com dados de exemplo, sem instalar nada.
+
+## O que é instalado no seu computador
+
+O instalador baixa só o que faltar, tudo gratuito e das fontes oficiais, e pergunta antes de começar.
+
+| O quê | Para que serve | Tamanho aproximado |
+|---|---|---|
+| **Python 3.13** | A linguagem em que o programa é escrito | 30 MB |
+| **ffmpeg** | Lê e converte os vídeos | 100 MB |
+| **Node.js** | Roda o HyperFrames, que anima as etiquetas | 30 MB |
+| **Bibliotecas do Python** | Imagens, leitura da tarja da câmera (OCR) e recorte de fotos por IA | 300 MB |
+| **Chrome do HyperFrames** | Desenha as animações. É separado do seu navegador | 150 MB |
+| **Editor Trail Cam** | O programa | 90 MB |
+
+**Também é bom saber:**
+
+- Precisa de uns **3 GB livres**. A pasta padrão é `C:\Editor Trail Cam` e você pode escolher outra unidade.
+- No Windows são criados atalhos na área de trabalho e no menu Iniciar, e uma anotação no registro com a pasta instalada.
+- No primeiro recorte de foto por IA, o programa baixa mais uns 180 MB.
+- Ao continuar a instalação, você aceita os termos de uso do Python, do ffmpeg e do Node.js.
+- Seus vídeos ficam no seu computador: o programa não os envia. A internet é usada para baixar as peças e buscar espécies no iNaturalist.
+- Para desinstalar, apague a pasta do programa e os atalhos. Python, ffmpeg e Node.js saem em Configurações > Aplicativos.
+
 ## Instalar (Windows 10 ou 11)
 
 1. Abra o **PowerShell**: clique no menu Iniciar, digite `PowerShell` e aperte Enter.
@@ -32,6 +56,30 @@ A program to edit your trail camera videos: animated species label, clip counter
 > [!WARNING]
 > **Beta version:** the program is still being tested and may have bugs. If something goes wrong, send a picture of the screen and tell us what you were doing. Your original videos are never changed.
 
+**Want to look first?** Open the [online demo](https://brazilianwildcats.github.io/editor-trail-cam-demo/): the program screens with sample data, nothing to install.
+
+### What gets installed on your computer
+
+The installer only downloads what is missing, all free and from the official sources, and asks before it starts.
+
+| What | What it is for | Approximate size |
+|---|---|---|
+| **Python 3.13** | The language the program is written in | 30 MB |
+| **ffmpeg** | Reads and converts the videos | 100 MB |
+| **Node.js** | Runs HyperFrames, which animates the labels | 30 MB |
+| **Python libraries** | Images, reading the camera strip (OCR) and AI photo cut-out | 300 MB |
+| **HyperFrames' Chrome** | Draws the animations. It is separate from your web browser | 150 MB |
+| **Editor Trail Cam** | The program | 90 MB |
+
+**Good to know:**
+
+- You need about **3 GB free**. The default folder is `C:\Editor Trail Cam` and you can pick another drive.
+- In Windows, shortcuts are added to the desktop and the Start menu, plus a registry entry with the install folder.
+- The first AI photo cut-out downloads about 180 MB more.
+- By continuing the installation you accept the licence terms of Python, ffmpeg and Node.js.
+- Your videos stay on your computer: the program does not upload them. The internet is used to download the parts and to search species on iNaturalist.
+- To uninstall, delete the program folder and the shortcuts. Python, ffmpeg and Node.js are removed in Settings > Apps.
+
 ### Install (Windows 10 or 11)
 
 1. Open **PowerShell**: click the Start menu, type `PowerShell` and press Enter.
@@ -56,6 +104,30 @@ Ein Programm zum Schneiden Ihrer Wildkamera-Videos: animierte Arteinblendung, Au
 
 > [!WARNING]
 > **Beta-Version:** Das Programm wird noch getestet und kann Fehler (Bugs) enthalten. Wenn etwas schiefgeht, schicken Sie ein Foto des Bildschirms und beschreiben Sie, was Sie gerade gemacht haben. Ihre Originalvideos werden nie verändert.
+
+**Erst ansehen?** Öffnen Sie die [Online-Demo](https://brazilianwildcats.github.io/editor-trail-cam-demo/): die Programmbildschirme mit Beispieldaten, ohne Installation.
+
+### Was auf Ihrem Computer installiert wird
+
+Das Installationsprogramm lädt nur herunter, was fehlt, alles kostenlos und aus den offiziellen Quellen, und fragt vor dem Start.
+
+| Was | Wofür | Ungefähre Größe |
+|---|---|---|
+| **Python 3.13** | Die Sprache, in der das Programm geschrieben ist | 30 MB |
+| **ffmpeg** | Liest und konvertiert die Videos | 100 MB |
+| **Node.js** | Startet HyperFrames, das die Einblendungen animiert | 30 MB |
+| **Python-Bibliotheken** | Bilder, Lesen der Kamera-Infozeile (OCR) und KI-Freistellung von Fotos | 300 MB |
+| **Chrome für HyperFrames** | Zeichnet die Animationen. Er ist von Ihrem Browser getrennt | 150 MB |
+| **Editor Trail Cam** | Das Programm | 90 MB |
+
+**Gut zu wissen:**
+
+- Sie brauchen etwa **3 GB freien Speicher**. Der Standardordner ist `C:\Editor Trail Cam`, Sie können ein anderes Laufwerk wählen.
+- In Windows werden Verknüpfungen auf dem Desktop und im Startmenü angelegt, dazu ein Registrierungseintrag mit dem Installationsordner.
+- Beim ersten KI-Freistellen eines Fotos werden etwa 180 MB zusätzlich geladen.
+- Mit dem Fortsetzen der Installation akzeptieren Sie die Lizenzbedingungen von Python, ffmpeg und Node.js.
+- Ihre Videos bleiben auf Ihrem Computer: Das Programm lädt sie nicht hoch. Das Internet dient zum Herunterladen der Bausteine und zur Artensuche auf iNaturalist.
+- Zum Deinstallieren den Programmordner und die Verknüpfungen löschen. Python, ffmpeg und Node.js entfernen Sie unter Einstellungen > Apps.
 
 ### Installieren (Windows 10 oder 11)
 
