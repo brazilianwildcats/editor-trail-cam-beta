@@ -1,9 +1,9 @@
 {
- "versao": "0.1.10",
- "data": "2026-12-14",
+ "versao": "0.1.11",
+ "data": "2026-12-15",
  "novidades": {
-  "pt": "Encerramento com a foto e o som do último vídeo, número de espécies em destaque e várias linhas quando há muitas espécies. Mais modelos de capa, textos que podem ser desligados e botão para salvar só a capa. Opções para desligar capa, abertura, encerramento, textos do YouTube, temperatura, lua e ficha ecológica. Shorts sem o rodapé da câmera. Conversão em H.265 pela placa de vídeo, prévia mais rápida e 3 bipes ao terminar. Volume das cenas melhorado. A intro da câmera usa o formato do arquivo original. 'Visual do canal' agora se chama 'Etiquetas e cores'. O programa ficou bem menor para baixar.",
-  "en": "The ending now uses the picture and sound of the last video, highlights the number of species and uses several lines when there are many. More cover models, texts you can turn off and a button to save just the cover. Options to turn off the cover, opening, ending, YouTube texts, temperature, moon and ecology card. Shorts without the camera info strip. H.265 conversion on the graphics card, faster preview and 3 beeps when done. Better volume per scene. The camera intro uses the format of the original file. 'Channel look' is now called 'Labels and colors'. The program is a much smaller download.",
-  "de": "Der Abspann nutzt jetzt Bild und Ton des letzten Videos, hebt die Zahl der Arten hervor und verwendet mehrere Zeilen bei vielen Arten. Mehr Titelbild-Vorlagen, abschaltbare Texte und ein Knopf, um nur das Titelbild zu speichern. Titelbild, Vorspann, Abspann, YouTube-Texte, Temperatur, Mond und Steckbrief lassen sich abschalten. Shorts ohne die Kamera-Infozeile. H.265-Umwandlung über die Grafikkarte, schnellere Vorschau und 3 Pieptöne am Ende. Bessere Lautstärke je Szene. Das Kamera-Intro nutzt das Format der Originaldatei. 'Kanal-Look' heißt jetzt 'Etiketten und Farben'. Der Download ist viel kleiner."
+  "pt": "Aviso de versão nova dentro do programa, com o que mudou e botão para atualizar. O programa só consulta o GitHub para isso.",
+  "en": "In-program notice when a new version is out, with what changed and an update button. The program only asks GitHub for this.",
+  "de": "Hinweis im Programm, wenn eine neue Version erscheint, mit den Neuerungen und einem Knopf zum Aktualisieren. Das Programm fragt dafür nur GitHub."
  }
 }

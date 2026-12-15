@@ -28,7 +28,7 @@ O instalador baixa só o que faltar, tudo gratuito e das fontes oficiais, e perg
 - No Windows são criados atalhos na área de trabalho e no menu Iniciar, e uma anotação no registro com a pasta instalada.
 - No primeiro recorte de foto por IA, o programa baixa mais uns 180 MB.
 - Ao continuar a instalação, você aceita os termos de uso do Python, do ffmpeg e do Node.js.
-- Seus vídeos ficam no seu computador: o programa não os envia. A internet é usada para baixar as peças e buscar espécies no iNaturalist.
+- Seus vídeos ficam no seu computador: o programa não os envia. A internet é usada para baixar as peças, buscar espécies no iNaturalist e ver se saiu versão nova (o programa só consulta o GitHub).
 - Para desinstalar, apague a pasta do programa e os atalhos. Python, ffmpeg e Node.js saem em Configurações > Aplicativos.
 
 ## Instalar (Windows 10 ou 11)
@@ -77,7 +77,7 @@ The installer only downloads what is missing, all free and from the official sou
 - In Windows, shortcuts are added to the desktop and the Start menu, plus a registry entry with the install folder.
 - The first AI photo cut-out downloads about 180 MB more.
 - By continuing the installation you accept the licence terms of Python, ffmpeg and Node.js.
-- Your videos stay on your computer: the program does not upload them. The internet is used to download the parts and to search species on iNaturalist.
+- Your videos stay on your computer: the program does not upload them. The internet is used to download the parts, to search species on iNaturalist and to check for a new version (the program only asks GitHub).
 - To uninstall, delete the program folder and the shortcuts. Python, ffmpeg and Node.js are removed in Settings > Apps.
 
 ### Install (Windows 10 or 11)
@@ -126,7 +126,7 @@ Das Installationsprogramm lädt nur herunter, was fehlt, alles kostenlos und aus
 - In Windows werden Verknüpfungen auf dem Desktop und im Startmenü angelegt, dazu ein Registrierungseintrag mit dem Installationsordner.
 - Beim ersten KI-Freistellen eines Fotos werden etwa 180 MB zusätzlich geladen.
 - Mit dem Fortsetzen der Installation akzeptieren Sie die Lizenzbedingungen von Python, ffmpeg und Node.js.
-- Ihre Videos bleiben auf Ihrem Computer: Das Programm lädt sie nicht hoch. Das Internet dient zum Herunterladen der Bausteine und zur Artensuche auf iNaturalist.
+- Ihre Videos bleiben auf Ihrem Computer: Das Programm lädt sie nicht hoch. Das Internet dient zum Herunterladen der Bausteine, zur Artensuche auf iNaturalist und zur Suche nach einer neuen Version (das Programm fragt nur GitHub).
 - Zum Deinstallieren den Programmordner und die Verknüpfungen löschen. Python, ffmpeg und Node.js entfernen Sie unter Einstellungen > Apps.
 
 ### Installieren (Windows 10 oder 11)
