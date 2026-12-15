@@ -20,7 +20,7 @@ O instalador baixa só o que faltar, tudo gratuito e das fontes oficiais, e perg
 | **Node.js** | Roda o HyperFrames, que anima as etiquetas | 30 MB |
 | **Bibliotecas do Python** | Imagens, leitura da tarja da câmera (OCR) e recorte de fotos por IA | 300 MB |
 | **Chrome do HyperFrames** | Desenha as animações. É separado do seu navegador | 150 MB |
-| **Editor Trail Cam** | O programa | 90 MB |
+| **Editor Trail Cam** | O programa | 40 MB |
 
 **Também é bom saber:**
 
@@ -69,7 +69,7 @@ The installer only downloads what is missing, all free and from the official sou
 | **Node.js** | Runs HyperFrames, which animates the labels | 30 MB |
 | **Python libraries** | Images, reading the camera strip (OCR) and AI photo cut-out | 300 MB |
 | **HyperFrames' Chrome** | Draws the animations. It is separate from your web browser | 150 MB |
-| **Editor Trail Cam** | The program | 90 MB |
+| **Editor Trail Cam** | The program | 40 MB |
 
 **Good to know:**
 
@@ -118,7 +118,7 @@ Das Installationsprogramm lädt nur herunter, was fehlt, alles kostenlos und aus
 | **Node.js** | Startet HyperFrames, das die Einblendungen animiert | 30 MB |
 | **Python-Bibliotheken** | Bilder, Lesen der Kamera-Infozeile (OCR) und KI-Freistellung von Fotos | 300 MB |
 | **Chrome für HyperFrames** | Zeichnet die Animationen. Er ist von Ihrem Browser getrennt | 150 MB |
-| **Editor Trail Cam** | Das Programm | 90 MB |
+| **Editor Trail Cam** | Das Programm | 40 MB |
 
 **Gut zu wissen:**
 

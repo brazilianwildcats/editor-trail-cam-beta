@@ -188,9 +188,17 @@ try {
     Diz '  • Node.js ................ roda o HyperFrames, que anima as etiquetas (~30 MB)' '  • Node.js ................ runs HyperFrames, which animates the labels (~30 MB)' '  • Node.js ................ startet HyperFrames, das die Einblendungen animiert (~30 MB)'
     Diz '  • Bibliotecas Python ..... imagens, leitura da tarja (OCR) e recorte por IA (~300 MB)' '  • Python libraries ....... images, reading the camera strip (OCR), AI cut-out (~300 MB)' '  • Python-Bibliotheken .... Bilder, Lesen der Kamera-Infozeile (OCR), KI-Freistellung (~300 MB)'
     Diz '  • Chrome do HyperFrames .. desenha as animações (~150 MB)' "  • HyperFrames' Chrome ..... draws the animations (~150 MB)" '  • Chrome für HyperFrames . zeichnet die Animationen (~150 MB)'
-    Diz '  • O programa ............. Editor Trail Cam (~90 MB)' '  • The program ............ Editor Trail Cam (~90 MB)' '  • Das Programm ........... Editor Trail Cam (~90 MB)'
+    Diz '  • O programa ............. Editor Trail Cam (~40 MB)' '  • The program ............ Editor Trail Cam (~40 MB)' '  • Das Programm ........... Editor Trail Cam (~40 MB)'
     Write-Host ''
     Diz 'Leva de 5 a 20 minutos, conforme a internet. O Windows pode pedir permissão (botão "Sim") para o Node.js.' 'It takes 5 to 20 minutes, depending on the internet. Windows may ask for permission ("Yes") for Node.js.' 'Das dauert 5 bis 20 Minuten, je nach Internet. Windows fragt bei Node.js eventuell nach einer Erlaubnis ("Ja").'
+    Diz 'Antes de continuar, saiba que:' 'Before you continue, please note:' 'Bevor Sie fortfahren:'
+    Diz '  • Espaço em disco: uns 3 GB livres.' '  • Disk space: about 3 GB free.' '  • Speicherplatz: etwa 3 GB frei.'
+    Diz '  • Ao continuar, você aceita os termos de uso do Python, do ffmpeg e do Node.js (o instalador aceita por você).' '  • By continuing you accept the licence terms of Python, ffmpeg and Node.js (the installer accepts them for you).' '  • Mit dem Fortfahren akzeptieren Sie die Lizenzbedingungen von Python, ffmpeg und Node.js (das Installationsprogramm übernimmt das für Sie).'
+    Diz '  • No Windows: atalhos na área de trabalho e no menu Iniciar, e uma anotação no registro com a pasta instalada.' '  • In Windows: shortcuts on the desktop and in the Start menu, and a registry entry with the install folder.' '  • In Windows: Verknüpfungen auf dem Desktop und im Startmenü sowie ein Registrierungseintrag mit dem Installationsordner.'
+    Diz '  • Depois: no 1º recorte de foto por IA o programa baixa mais uns 180 MB.' '  • Later: the first AI photo cut-out downloads about 180 MB more.' '  • Später: beim ersten KI-Freistellen eines Fotos werden etwa 180 MB zusätzlich geladen.'
+    Diz '  • Seus vídeos ficam no seu computador, o programa não os envia. A internet é usada para baixar peças e buscar espécies no iNaturalist.' '  • Your videos stay on your computer, the program does not upload them. The internet is used to download parts and to search species on iNaturalist.' '  • Ihre Videos bleiben auf Ihrem Computer, das Programm lädt sie nicht hoch. Das Internet dient zum Herunterladen von Bausteinen und zur Artensuche auf iNaturalist.'
+    Diz '  • Para desinstalar: apague a pasta do programa e os atalhos. Python, ffmpeg e Node.js saem em Configurações > Aplicativos.' '  • To uninstall: delete the program folder and the shortcuts. Python, ffmpeg and Node.js are removed in Settings > Apps.' '  • Deinstallieren: den Programmordner und die Verknüpfungen löschen. Python, ffmpeg und Node.js entfernen Sie unter Einstellungen > Apps.'
+    Write-Host ''
     if (-not (Pergunta 'Continuar?' 'Continue?' 'Fortfahren?')) { Diz 'Cancelado. Nada foi instalado.' 'Cancelled. Nothing was installed.' 'Abgebrochen. Es wurde nichts installiert.'; return }
 
     # ------------------------------------------------------------------------------------------- 2. programas de apoio
@@ -233,7 +241,7 @@ try {
     $zip = Join-Path $tmp 'editor-trail-cam.zip'
     if ($env:ETC_ZIP) { Copy-Item $env:ETC_ZIP $zip }
     else {
-        Diz 'Baixando do GitHub (~90 MB)…' 'Downloading from GitHub (~90 MB)…' 'Download von GitHub (~90 MB)…'
+        Diz 'Baixando do GitHub (~40 MB)…' 'Downloading from GitHub (~40 MB)…' 'Download von GitHub (~40 MB)…'
         try { Invoke-WebRequest $URL_ZIP -OutFile $zip -UseBasicParsing }
         catch { Para 'Não consegui baixar o programa. Confira a internet e tente de novo.' "I couldn't download the program. Check the internet connection and try again." 'Das Programm konnte nicht heruntergeladen werden. Prüfen Sie die Internetverbindung und versuchen Sie es erneut.' }
     }
