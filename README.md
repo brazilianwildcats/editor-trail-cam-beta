@@ -13,14 +13,14 @@ Programa para editar os vídeos da sua câmera de trilha: etiqueta animada de ca
 
 O instalador baixa só o que faltar, tudo gratuito e das fontes oficiais, e pergunta antes de começar.
 
-| O quê | Para que serve | Tamanho aproximado |
-|---|---|---|
-| **Python 3.13** | A linguagem em que o programa é escrito | 30 MB |
-| **ffmpeg** | Lê e converte os vídeos | 100 MB |
-| **Node.js** | Roda o HyperFrames, que anima as etiquetas | 30 MB |
-| **Bibliotecas do Python** | Imagens, leitura da tarja da câmera (OCR) e recorte de fotos por IA | 300 MB |
-| **Chrome do HyperFrames** | Desenha as animações. É separado do seu navegador | 150 MB |
-| **Editor Trail Cam** | O programa | 40 MB |
+| O quê | Para que serve | Tamanho aproximado | Site oficial |
+|---|---|---|---|
+| **Python 3.13** | A linguagem em que o programa é escrito | 30 MB | [python.org](https://www.python.org/downloads/) |
+| **ffmpeg** | Lê e converte os vídeos | 100 MB | [ffmpeg.org](https://ffmpeg.org/) (versão para Windows: [gyan.dev](https://www.gyan.dev/ffmpeg/builds/)) |
+| **Node.js** | Roda o HyperFrames, que anima as etiquetas | 30 MB | [nodejs.org](https://nodejs.org/) · [HyperFrames](https://github.com/heygen-com/hyperframes) |
+| **Bibliotecas do Python** | Imagens, leitura da tarja da câmera (OCR) e recorte de fotos por IA | 300 MB | [Pillow](https://pypi.org/project/pillow/) · [NumPy](https://pypi.org/project/numpy/) · [SciPy](https://pypi.org/project/scipy/) · [ONNX Runtime](https://pypi.org/project/onnxruntime/) · [RapidOCR](https://pypi.org/project/rapidocr/) · [rembg](https://pypi.org/project/rembg/) |
+| **Chrome do HyperFrames** | Desenha as animações. É separado do seu navegador | 150 MB | [Chrome Headless Shell](https://developer.chrome.com/docs/automation-and-testing/headless-chrome-shell) |
+| **Editor Trail Cam** | O programa | 40 MB | [demo](https://brazilianwildcats.github.io/editor-trail-cam-demo/) |
 
 **Também é bom saber:**
 
@@ -62,14 +62,14 @@ A program to edit your trail camera videos: animated species label, clip counter
 
 The installer only downloads what is missing, all free and from the official sources, and asks before it starts.
 
-| What | What it is for | Approximate size |
-|---|---|---|
-| **Python 3.13** | The language the program is written in | 30 MB |
-| **ffmpeg** | Reads and converts the videos | 100 MB |
-| **Node.js** | Runs HyperFrames, which animates the labels | 30 MB |
-| **Python libraries** | Images, reading the camera strip (OCR) and AI photo cut-out | 300 MB |
-| **HyperFrames' Chrome** | Draws the animations. It is separate from your web browser | 150 MB |
-| **Editor Trail Cam** | The program | 40 MB |
+| What | What it is for | Approximate size | Official site |
+|---|---|---|---|
+| **Python 3.13** | The language the program is written in | 30 MB | [python.org](https://www.python.org/downloads/) |
+| **ffmpeg** | Reads and converts the videos | 100 MB | [ffmpeg.org](https://ffmpeg.org/) (Windows build: [gyan.dev](https://www.gyan.dev/ffmpeg/builds/)) |
+| **Node.js** | Runs HyperFrames, which animates the labels | 30 MB | [nodejs.org](https://nodejs.org/) · [HyperFrames](https://github.com/heygen-com/hyperframes) |
+| **Python libraries** | Images, reading the camera strip (OCR) and AI photo cut-out | 300 MB | [Pillow](https://pypi.org/project/pillow/) · [NumPy](https://pypi.org/project/numpy/) · [SciPy](https://pypi.org/project/scipy/) · [ONNX Runtime](https://pypi.org/project/onnxruntime/) · [RapidOCR](https://pypi.org/project/rapidocr/) · [rembg](https://pypi.org/project/rembg/) |
+| **HyperFrames' Chrome** | Draws the animations. It is separate from your web browser | 150 MB | [Chrome Headless Shell](https://developer.chrome.com/docs/automation-and-testing/headless-chrome-shell) |
+| **Editor Trail Cam** | The program | 40 MB | [demo](https://brazilianwildcats.github.io/editor-trail-cam-demo/) |
 
 **Good to know:**
 
@@ -111,14 +111,14 @@ Ein Programm zum Schneiden Ihrer Wildkamera-Videos: animierte Arteinblendung, Au
 
 Das Installationsprogramm lädt nur herunter, was fehlt, alles kostenlos und aus den offiziellen Quellen, und fragt vor dem Start.
 
-| Was | Wofür | Ungefähre Größe |
-|---|---|---|
-| **Python 3.13** | Die Sprache, in der das Programm geschrieben ist | 30 MB |
-| **ffmpeg** | Liest und konvertiert die Videos | 100 MB |
-| **Node.js** | Startet HyperFrames, das die Einblendungen animiert | 30 MB |
-| **Python-Bibliotheken** | Bilder, Lesen der Kamera-Infozeile (OCR) und KI-Freistellung von Fotos | 300 MB |
-| **Chrome für HyperFrames** | Zeichnet die Animationen. Er ist von Ihrem Browser getrennt | 150 MB |
-| **Editor Trail Cam** | Das Programm | 40 MB |
+| Was | Wofür | Ungefähre Größe | Offizielle Seite |
+|---|---|---|---|
+| **Python 3.13** | Die Sprache, in der das Programm geschrieben ist | 30 MB | [python.org](https://www.python.org/downloads/) |
+| **ffmpeg** | Liest und konvertiert die Videos | 100 MB | [ffmpeg.org](https://ffmpeg.org/) (Windows-Version: [gyan.dev](https://www.gyan.dev/ffmpeg/builds/)) |
+| **Node.js** | Startet HyperFrames, das die Einblendungen animiert | 30 MB | [nodejs.org](https://nodejs.org/) · [HyperFrames](https://github.com/heygen-com/hyperframes) |
+| **Python-Bibliotheken** | Bilder, Lesen der Kamera-Infozeile (OCR) und KI-Freistellung von Fotos | 300 MB | [Pillow](https://pypi.org/project/pillow/) · [NumPy](https://pypi.org/project/numpy/) · [SciPy](https://pypi.org/project/scipy/) · [ONNX Runtime](https://pypi.org/project/onnxruntime/) · [RapidOCR](https://pypi.org/project/rapidocr/) · [rembg](https://pypi.org/project/rembg/) |
+| **Chrome für HyperFrames** | Zeichnet die Animationen. Er ist von Ihrem Browser getrennt | 150 MB | [Chrome Headless Shell](https://developer.chrome.com/docs/automation-and-testing/headless-chrome-shell) |
+| **Editor Trail Cam** | Das Programm | 40 MB | [demo](https://brazilianwildcats.github.io/editor-trail-cam-demo/) |
 
 **Gut zu wissen:**
 
