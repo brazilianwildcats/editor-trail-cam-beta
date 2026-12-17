@@ -133,6 +133,28 @@ function EscolhePasta {
     } catch { Para "Não consegui criar a pasta $pasta. Escolha outra unidade (cole o comando de novo)." "I couldn't create the folder $pasta. Choose another drive (paste the command again)." "Der Ordner $pasta konnte nicht angelegt werden. Wählen Sie ein anderes Laufwerk (fügen Sie den Befehl erneut ein)." }
     return $pasta
 }
+# há uma conversão rodando nesta pasta? (17/12/2026: atualizar no meio troca os arquivos que ela está usando)
+# A marca fica na pasta do script; o número do processo só vale se a hora em que ele começou também bater.
+function ConversaoRodando([string]$pasta) {
+    $base = Join-Path $pasta 'Scripts de edição\Edições do programa web'
+    if (-not (Test-Path -LiteralPath $base)) { return $false }
+    foreach ($d in Get-ChildItem -LiteralPath $base -Directory) {
+        $marca = Join-Path $d.FullName 'conversão em andamento (programa web).json'
+        if (-not (Test-Path -LiteralPath $marca)) { continue }
+        try {
+            $m = Get-Content -LiteralPath $marca -Raw -Encoding UTF8 | ConvertFrom-Json
+            $p = Get-Process -Id $m.pid -ErrorAction Stop
+            $ini = ($p.StartTime.ToUniversalTime() - [datetime]'1970-01-01').TotalSeconds
+        } catch { continue }
+        if ($m.nasc) { if ([math]::Abs($ini - $m.nasc) -lt 2) { return $true } }
+        elseif ($m.t0 -and $ini -ge ($m.t0 - 5) -and $ini -le ($m.t0 + 900)) { return $true }
+    }
+    return $false
+}
+function AvisaConversao {
+    Write-Host ''
+    Aviso 'Há uma conversão em andamento. O programa não foi alterado. Quando o vídeo terminar, rode o atualizador de novo.' 'A conversion is in progress. The program was not changed. When the video is finished, run the updater again.' 'Eine Konvertierung läuft. Das Programm wurde nicht geändert. Wenn das Video fertig ist, starten Sie die Aktualisierung erneut.'
+}
 function VersaoPy { try { (& py -3.13 --version 2>$null) -join '' } catch { '' } }
 
 # ----------------------------------------------------------------------------------------------- 0. idioma
@@ -153,6 +175,7 @@ else {
 try {
     # ------------------------------------------------------------------------------------------- 1. o que vai acontecer
     $PASTA = PastaInstalada
+    if ($PASTA -and (ConversaoRodando $PASTA)) { AvisaConversao; return }
     # atualização que parou no meio (16/12/2026): a marca fica até o fim; enquanto existir, a cópia já guardada não é trocada
     $interrompida = [bool]($PASTA -and (Test-Path (Join-Path $PASTA 'atualizacao-em-andamento.txt')))
     $atual = if ($PASTA) { (Get-Content (Join-Path $PASTA 'versao.json') -Raw -Encoding UTF8 | ConvertFrom-Json).versao } else { $null }
@@ -237,6 +260,8 @@ try {
     }
 
     # ------------------------------------------------------------------------------------------- 3. o programa
+    # de novo aqui: a pessoa pode ter começado uma conversão enquanto os programas eram baixados
+    if (ConversaoRodando $PASTA) { AvisaConversao; return }
     Titulo '4/6  Editor Trail Cam — o programa' '4/6  Editor Trail Cam — the program' '4/6  Editor Trail Cam — das Programm'
     $tmp = Join-Path $env:TEMP ('editor-trail-cam-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
     New-Item -ItemType Directory -Force $tmp | Out-Null

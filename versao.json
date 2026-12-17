@@ -1,9 +1,9 @@
 {
- "versao": "0.1.16",
+ "versao": "0.1.17",
  "data": "2026-12-17",
  "novidades": {
-  "pt": "O número da versão aparece no topo do programa. O HyperFrames (animações) não coleta mais dados de uso nem mostra aviso de atualização.",
-  "en": "The version number now shows at the top of the program. HyperFrames (animations) no longer collects usage data or shows its update notice.",
-  "de": "Die Versionsnummer steht jetzt oben im Programm. HyperFrames (Animationen) sammelt keine Nutzungsdaten mehr und zeigt keinen Update-Hinweis."
+  "pt": "O atualizador não mexe mais no programa enquanto há uma conversão em andamento. Se o computador desligar no meio, o programa avisa qual vídeo ficou pela metade.",
+  "en": "The updater no longer touches the program while a conversion is running. If the computer shuts down midway, the program tells you which video was left incomplete.",
+  "de": "Die Aktualisierung ändert das Programm nicht mehr, während eine Konvertierung läuft. Schaltet sich der Computer mittendrin aus, meldet das Programm das unvollständige Video."
  }
 }
