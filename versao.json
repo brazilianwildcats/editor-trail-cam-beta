@@ -1,9 +1,9 @@
 {
- "versao": "0.1.20",
+ "versao": "0.1.21",
  "data": "2026-12-17",
  "novidades": {
-  "pt": "Correção: com vídeos MP4, o arquivo convertido segue o bitrate do original em vez do número do cadastro da câmera, que podia deixar o vídeo grande demais.",
-  "en": "Fix: with MP4 videos, the converted file now follows the original bitrate instead of the camera registry value, which could make the video far too large.",
-  "de": "Korrektur: Bei MP4-Videos richtet sich die Bitrate jetzt nach dem Original statt nach dem Kamera-Eintrag, wodurch die Datei viel zu groß werden konnte."
+  "pt": "Os Shorts de câmeras cadastradas por você agora também saem sem a tarja da câmera no rodapé.",
+  "en": "Shorts from cameras you registered now also come out without the camera info strip at the bottom.",
+  "de": "Shorts von selbst angelegten Kameras erscheinen jetzt ebenfalls ohne die Infozeile der Kamera am unteren Rand."
  }
 }
