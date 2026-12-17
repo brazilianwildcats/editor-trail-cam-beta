@@ -1,9 +1,9 @@
 {
- "versao": "0.1.18",
+ "versao": "0.1.19",
  "data": "2026-12-17",
  "novidades": {
-  "pt": "A preparação do encerramento e do replay ficou um pouco mais rápida.",
-  "en": "Preparing the ending and the replay is now a little faster.",
-  "de": "Die Vorbereitung von Abspann und Replay ist jetzt etwas schneller."
+  "pt": "O vídeo convertido agora sai na mesma resolução do original, em todos os botões de conversão. A Prévia continua como era.",
+  "en": "The converted video now keeps the original resolution, on every conversion button. The preview works as before.",
+  "de": "Das konvertierte Video behält jetzt die Originalauflösung, bei allen Konvertierungs-Schaltflächen. Die Vorschau bleibt wie bisher."
  }
 }
