@@ -1,9 +1,9 @@
 {
- "versao": "0.1.19",
+ "versao": "0.1.20",
  "data": "2026-12-17",
  "novidades": {
-  "pt": "O vídeo convertido agora sai na mesma resolução do original, em todos os botões de conversão. A Prévia continua como era.",
-  "en": "The converted video now keeps the original resolution, on every conversion button. The preview works as before.",
-  "de": "Das konvertierte Video behält jetzt die Originalauflösung, bei allen Konvertierungs-Schaltflächen. Die Vorschau bleibt wie bisher."
+  "pt": "Correção: com vídeos MP4, o arquivo convertido segue o bitrate do original em vez do número do cadastro da câmera, que podia deixar o vídeo grande demais.",
+  "en": "Fix: with MP4 videos, the converted file now follows the original bitrate instead of the camera registry value, which could make the video far too large.",
+  "de": "Korrektur: Bei MP4-Videos richtet sich die Bitrate jetzt nach dem Original statt nach dem Kamera-Eintrag, wodurch die Datei viel zu groß werden konnte."
  }
 }
