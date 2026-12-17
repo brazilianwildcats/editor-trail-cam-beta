@@ -334,6 +334,8 @@ try {
         Diz 'Baixando (só na primeira vez)…' 'Downloading (first time only)…' 'Download (nur beim ersten Mal)…'
         Push-Location (Join-Path $PASTA 'Scripts de edição\Etiquetas animadas HyperFrames')
         $cod = 1
+        # sem coleta de dados de uso e sem aviso de versão nova (a versão é fixa)
+        $env:HYPERFRAMES_NO_TELEMETRY = '1'; $env:HYPERFRAMES_NO_UPDATE_CHECK = '1'
         try { $cod = Roda 'npx.cmd' @('--yes', $HF_VERSAO, 'browser', 'ensure') } catch {}
         Pop-Location
         if ($cod) { Aviso 'o Chrome do HyperFrames será baixado na primeira etiqueta nova (precisa de internet).' "HyperFrames' Chrome will be downloaded with the first new label (needs internet)." 'Chrome für HyperFrames wird bei der ersten neuen Einblendung heruntergeladen (braucht Internet).' }

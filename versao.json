@@ -1,9 +1,9 @@
 {
- "versao": "0.1.15",
- "data": "2026-12-16",
+ "versao": "0.1.16",
+ "data": "2026-12-17",
  "novidades": {
-  "pt": "Cancelar uma conversão agora só apaga o que ela mesma estava gravando. Cadastros com cópia de segurança. Instalação e atualização mais seguras. Novo formato de vídeo: 4K a 60 fps.",
-  "en": "Cancelling a conversion now only deletes what it was writing. Your settings now keep a backup copy. Safer install and update. New video format: 4K at 60 fps.",
-  "de": "Beim Abbrechen einer Konvertierung wird jetzt nur gelöscht, was sie selbst geschrieben hat. Ihre Einstellungen haben eine Sicherungskopie. Sicherere Installation und Aktualisierung. Neues Videoformat: 4K mit 60 fps."
+  "pt": "O número da versão aparece no topo do programa. O HyperFrames (animações) não coleta mais dados de uso nem mostra aviso de atualização.",
+  "en": "The version number now shows at the top of the program. HyperFrames (animations) no longer collects usage data or shows its update notice.",
+  "de": "Die Versionsnummer steht jetzt oben im Programm. HyperFrames (Animationen) sammelt keine Nutzungsdaten mehr und zeigt keinen Update-Hinweis."
  }
 }
