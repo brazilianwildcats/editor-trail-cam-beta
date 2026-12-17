@@ -1,9 +1,9 @@
 {
- "versao": "0.1.17",
+ "versao": "0.1.18",
  "data": "2026-12-17",
  "novidades": {
-  "pt": "O atualizador não mexe mais no programa enquanto há uma conversão em andamento. Se o computador desligar no meio, o programa avisa qual vídeo ficou pela metade.",
-  "en": "The updater no longer touches the program while a conversion is running. If the computer shuts down midway, the program tells you which video was left incomplete.",
-  "de": "Die Aktualisierung ändert das Programm nicht mehr, während eine Konvertierung läuft. Schaltet sich der Computer mittendrin aus, meldet das Programm das unvollständige Video."
+  "pt": "A preparação do encerramento e do replay ficou um pouco mais rápida.",
+  "en": "Preparing the ending and the replay is now a little faster.",
+  "de": "Die Vorbereitung von Abspann und Replay ist jetzt etwas schneller."
  }
 }
