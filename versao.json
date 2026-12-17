@@ -1,9 +1,9 @@
 {
- "versao": "0.1.14",
+ "versao": "0.1.15",
  "data": "2026-12-16",
  "novidades": {
-  "pt": "O áudio de todos os vídeos convertidos, inclusive os Shorts, agora sai em AAC 192 kb/s, 48 kHz, estéreo, em qualquer câmera.",
-  "en": "The audio of every converted video, Shorts included, is now AAC 192 kb/s, 48 kHz, stereo, for any camera.",
-  "de": "Der Ton aller konvertierten Videos, auch der Shorts, ist jetzt bei jeder Kamera AAC 192 kb/s, 48 kHz, Stereo."
+  "pt": "Cancelar uma conversão agora só apaga o que ela mesma estava gravando. Cadastros com cópia de segurança. Instalação e atualização mais seguras. Novo formato de vídeo: 4K a 60 fps.",
+  "en": "Cancelling a conversion now only deletes what it was writing. Your settings now keep a backup copy. Safer install and update. New video format: 4K at 60 fps.",
+  "de": "Beim Abbrechen einer Konvertierung wird jetzt nur gelöscht, was sie selbst geschrieben hat. Ihre Einstellungen haben eine Sicherungskopie. Sicherere Installation und Aktualisierung. Neues Videoformat: 4K mit 60 fps."
  }
 }

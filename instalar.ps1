@@ -153,6 +153,8 @@ else {
 try {
     # ------------------------------------------------------------------------------------------- 1. o que vai acontecer
     $PASTA = PastaInstalada
+    # atualização que parou no meio (16/12/2026): a marca fica até o fim; enquanto existir, a cópia já guardada não é trocada
+    $interrompida = [bool]($PASTA -and (Test-Path (Join-Path $PASTA 'atualizacao-em-andamento.txt')))
     $atual = if ($PASTA) { (Get-Content (Join-Path $PASTA 'versao.json') -Raw -Encoding UTF8 | ConvertFrom-Json).versao } else { $null }
     if ($env:ETC_ZIP) { $nova = $null }
     else {
@@ -168,7 +170,7 @@ try {
             Write-Host ''
             Write-Host ('   ' + (T 'O que mudou:' "What's new:" 'Was ist neu:')) -ForegroundColor Yellow
             Write-Host ('   ' + (T $nova.novidades.pt $nova.novidades.en $nova.novidades.de))
-            if ($nova.versao -eq $atual -and -not (Pergunta 'Você já tem esta versão. Instalar de novo mesmo assim (conserta arquivos faltando)?' 'You already have this version. Install it again anyway (repairs missing files)?' 'Sie haben diese Version schon. Trotzdem neu installieren (repariert fehlende Dateien)?' $false)) {
+            if ($nova.versao -eq $atual -and -not $interrompida -and -not (Pergunta 'Você já tem esta versão. Instalar de novo mesmo assim (conserta arquivos faltando)?' 'You already have this version. Install it again anyway (repairs missing files)?' 'Sie haben diese Version schon. Trotzdem neu installieren (repariert fehlende Dateien)?' $false)) {
                 Write-Host ''; Ok 'Nada a fazer: o programa já está na versão mais nova.' 'Nothing to do: the program is already up to date.' 'Nichts zu tun: Das Programm ist schon auf dem neuesten Stand.'
                 return
             }
@@ -265,9 +267,12 @@ try {
     New-Item -ItemType Directory -Force $PASTA | Out-Null
     $manVelhoP = Join-Path $PASTA 'manifesto.json'
     $arqVelhos = @()
+    $marcaAtu = Join-Path $PASTA 'atualizacao-em-andamento.txt'
     if (Test-Path $manVelhoP) {
         $manVelho = Get-Content $manVelhoP -Raw -Encoding UTF8 | ConvertFrom-Json
         $arqVelhos = @($manVelho.arquivos.PSObject.Properties.Name)
+    }
+    if ((Test-Path $manVelhoP) -and -not (Test-Path $marcaAtu)) {
         # guarda a versão de agora (só os arquivos do programa) para poder voltar
         $guarda = Join-Path $PASTA ("Versões anteriores\" + $manVelho.versao)
         Diz "Guardando a versão $($manVelho.versao) em 'Versões anteriores'…" "Keeping version $($manVelho.versao) in 'Versões anteriores'…" "Version $($manVelho.versao) wird in 'Versões anteriores' aufbewahrt…"
@@ -281,6 +286,7 @@ try {
         }
         # fica só a última versão guardada; só apaga pastas com nome de versão (o que a pessoa puser ali fica)
         Get-ChildItem (Join-Path $PASTA 'Versões anteriores') -Directory | Where-Object { $_.Name -match '^\d+\.\d+\.\d+$' -and $_.Name -ne $manVelho.versao } | Remove-Item -Recurse -Force
+        Set-Content -LiteralPath $marcaAtu -Encoding ASCII -Value $manVelho.versao
     }
     Diz 'Copiando os arquivos do programa…' 'Copying the program files…' 'Programmdateien werden kopiert…'
     foreach ($f in $arqNovos) {
@@ -298,6 +304,7 @@ try {
             if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Force }
         }
     }
+    if (Test-Path -LiteralPath $marcaAtu) { Remove-Item -LiteralPath $marcaAtu -Force }
     # fontes do Windows usadas nas capas (não vêm no pacote: são da Microsoft e todo Windows já tem)
     $fontes = Join-Path $PASTA 'Scripts de edição\Etiquetas animadas HyperFrames\assets\fonts'
     foreach ($fn in @('impact.ttf', 'segoeuii.ttf')) {
@@ -319,16 +326,17 @@ try {
     if (-not $env:ETC_SEM_PROGRAMAS) {
         Titulo '5/6  Bibliotecas do Python — imagens, OCR da tarja e recorte por IA' '5/6  Python libraries — images, strip OCR and AI cut-out' '5/6  Python-Bibliotheken — Bilder, OCR der Infozeile und KI-Freistellung'
         Diz 'Baixando (pode levar alguns minutos)…' 'Downloading (may take a few minutes)…' 'Download (kann einige Minuten dauern)…'
-        [void](Roda 'py' @('-3.13', '-m', 'pip', 'install', '--disable-pip-version-check', '--progress-bar', 'on', '-r', (Join-Path $PASTA 'requisitos.txt')))
-        if ($LASTEXITCODE) { Para 'As bibliotecas do Python não foram instaladas. Confira a internet e tente de novo.' 'The Python libraries were not installed. Check the internet connection and try again.' 'Die Python-Bibliotheken wurden nicht installiert. Prüfen Sie die Internetverbindung und versuchen Sie es erneut.' }
+        $cod = Roda 'py' @('-3.13', '-m', 'pip', 'install', '--disable-pip-version-check', '--progress-bar', 'on', '-r', (Join-Path $PASTA 'requisitos.txt'))
+        if ($cod) { Para 'As bibliotecas do Python não foram instaladas. Confira a internet e tente de novo.' 'The Python libraries were not installed. Check the internet connection and try again.' 'Die Python-Bibliotheken wurden nicht installiert. Prüfen Sie die Internetverbindung und versuchen Sie es erneut.' }
         Ok 'instaladas' 'installed' 'installiert'
 
         Titulo '6/6  Chrome do HyperFrames — desenha as animações' "6/6  HyperFrames' Chrome — draws the animations" '6/6  Chrome für HyperFrames — zeichnet die Animationen'
         Diz 'Baixando (só na primeira vez)…' 'Downloading (first time only)…' 'Download (nur beim ersten Mal)…'
         Push-Location (Join-Path $PASTA 'Scripts de edição\Etiquetas animadas HyperFrames')
-        try { [void](Roda 'npx.cmd' @('--yes', $HF_VERSAO, 'browser', 'ensure')) } catch {}
+        $cod = 1
+        try { $cod = Roda 'npx.cmd' @('--yes', $HF_VERSAO, 'browser', 'ensure') } catch {}
         Pop-Location
-        if ($LASTEXITCODE) { Aviso 'o Chrome do HyperFrames será baixado na primeira etiqueta nova (precisa de internet).' "HyperFrames' Chrome will be downloaded with the first new label (needs internet)." 'Chrome für HyperFrames wird bei der ersten neuen Einblendung heruntergeladen (braucht Internet).' }
+        if ($cod) { Aviso 'o Chrome do HyperFrames será baixado na primeira etiqueta nova (precisa de internet).' "HyperFrames' Chrome will be downloaded with the first new label (needs internet)." 'Chrome für HyperFrames wird bei der ersten neuen Einblendung heruntergeladen (braucht Internet).' }
         else { Ok 'pronto' 'ready' 'bereit' }
     }
 
