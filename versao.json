@@ -1,9 +1,9 @@
 {
- "versao": "0.1.21",
- "data": "2026-12-17",
+ "versao": "0.1.22",
+ "data": "2026-12-19",
  "novidades": {
-  "pt": "Os Shorts de câmeras cadastradas por você agora também saem sem a tarja da câmera no rodapé.",
-  "en": "Shorts from cameras you registered now also come out without the camera info strip at the bottom.",
-  "de": "Shorts von selbst angelegten Kameras erscheinen jetzt ebenfalls ohne die Infozeile der Kamera am unteren Rand."
+  "pt": "Marca do canal: paleta de cores para escolher a cor do nome e sombra ajustável.",
+  "en": "Channel mark: color palette to pick the name color and an adjustable shadow.",
+  "de": "Kanalmarke: Farbpalette für die Namensfarbe und einstellbarer Schatten."
  }
 }
