@@ -1,9 +1,9 @@
 {
- "versao": "0.1.22",
+ "versao": "0.1.23",
  "data": "2026-12-19",
  "novidades": {
-  "pt": "Marca do canal: paleta de cores para escolher a cor do nome e sombra ajustável.",
-  "en": "Channel mark: color palette to pick the name color and an adjustable shadow.",
-  "de": "Kanalmarke: Farbpalette für die Namensfarbe und einstellbarer Schatten."
+  "pt": "Período dos registros: o ano do primeiro e do último registro aparece embaixo das pontas da linha do tempo.",
+  "en": "Recording period: the year of the first and last record now shows under the ends of the timeline.",
+  "de": "Aufnahmezeitraum: Das Jahr der ersten und der letzten Aufnahme steht jetzt unter den Enden der Zeitleiste."
  }
 }
