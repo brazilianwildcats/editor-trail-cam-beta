@@ -1,9 +1,9 @@
 {
- "versao": "0.1.23",
- "data": "2026-12-19",
+ "versao": "0.1.24",
+ "data": "2026-12-21",
  "novidades": {
-  "pt": "Período dos registros: o ano do primeiro e do último registro aparece embaixo das pontas da linha do tempo.",
-  "en": "Recording period: the year of the first and last record now shows under the ends of the timeline.",
-  "de": "Aufnahmezeitraum: Das Jahr der ersten und der letzten Aufnahme steht jetzt unter den Enden der Zeitleiste."
+  "pt": "Novo: tela inicial e o programa Triagem e Cortes, que organiza e corta os vídeos de uma retirada (aproveitar ou descartar, marcar o trecho do animal, cortes sem recodificar, reforço de áudio, sequência única). Para abrir, use o arquivo 'Inicio\\Abrir Editor Trail Cam (tela inicial).bat'.",
+  "en": "New: start page and the Triage and Cuts program, which sorts and cuts the videos of a camera pickup (keep or discard, mark the animal's part, cuts without re-encoding, audio boost, single sequence). To open it, use the file 'Inicio\\Abrir Editor Trail Cam (tela inicial).bat'.",
+  "de": "Neu: Startseite und das Programm Sichtung und Schnitte, das die Videos einer Kameraabholung sortiert und schneidet (behalten oder verwerfen, Tierabschnitt markieren, Schnitte ohne Neukodierung, Tonverstärkung, einzelne Sequenz). Zum Öffnen die Datei 'Inicio\\Abrir Editor Trail Cam (tela inicial).bat' benutzen."
  }
 }
