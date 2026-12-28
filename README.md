@@ -21,7 +21,7 @@ O instalador baixa só o que faltar, tudo gratuito e das fontes oficiais, e perg
 | **HyperFrames 0.9.104** | Anima as etiquetas | 34,1 MB (77 pacotes) | [HyperFrames](https://github.com/heygen-com/hyperframes) |
 | **Bibliotecas do Python** | Imagens, leitura da tarja da câmera (OCR) e recorte de fotos por IA | 211,7 MB (38 pacotes) | [Pillow](https://pypi.org/project/pillow/) · [NumPy](https://pypi.org/project/numpy/) · [SciPy](https://pypi.org/project/scipy/) · [ONNX Runtime](https://pypi.org/project/onnxruntime/) · [RapidOCR](https://pypi.org/project/rapidocr/) · [rembg](https://pypi.org/project/rembg/) |
 | **Chrome do HyperFrames** | Desenha as animações. É separado do seu navegador | 127,9 MB (Chrome 158.0.8127.88) | [Chrome Headless Shell](https://developer.chrome.com/docs/automation-and-testing/headless-chrome-shell) |
-| **Editor Trail Cam** | O programa | 39,6 MB, 39.602.709 bytes | [demo](https://brazilianwildcats.github.io/editor-trail-cam-demo/) |
+| **Editor Trail Cam** | O programa | 39,6 MB, 39.618.385 bytes | [demo](https://brazilianwildcats.github.io/editor-trail-cam-demo/) |
 
 Tamanhos conferidos nas fontes oficiais em 27/12/2026. Os dos outros programas mudam quando saem versões novas deles.
 
@@ -73,7 +73,7 @@ The installer only downloads what is missing, all free and from the official sou
 | **HyperFrames 0.9.104** | Animates the labels | 34.1 MB (77 packages) | [HyperFrames](https://github.com/heygen-com/hyperframes) |
 | **Python libraries** | Images, reading the camera strip (OCR) and AI photo cut-out | 211.7 MB (38 packages) | [Pillow](https://pypi.org/project/pillow/) · [NumPy](https://pypi.org/project/numpy/) · [SciPy](https://pypi.org/project/scipy/) · [ONNX Runtime](https://pypi.org/project/onnxruntime/) · [RapidOCR](https://pypi.org/project/rapidocr/) · [rembg](https://pypi.org/project/rembg/) |
 | **HyperFrames' Chrome** | Draws the animations. It is separate from your web browser | 127.9 MB (Chrome 158.0.8127.88) | [Chrome Headless Shell](https://developer.chrome.com/docs/automation-and-testing/headless-chrome-shell) |
-| **Editor Trail Cam** | The program | 39.6 MB, 39,602,709 bytes | [demo](https://brazilianwildcats.github.io/editor-trail-cam-demo/) |
+| **Editor Trail Cam** | The program | 39.6 MB, 39,618,385 bytes | [demo](https://brazilianwildcats.github.io/editor-trail-cam-demo/) |
 
 Sizes checked at the official sources on 2026-12-27. Those of the other programs change when new versions of them come out.
 
@@ -125,7 +125,7 @@ Das Installationsprogramm lädt nur herunter, was fehlt, alles kostenlos und aus
 | **HyperFrames 0.9.104** | Animiert die Einblendungen | 34,1 MB (77 Pakete) | [HyperFrames](https://github.com/heygen-com/hyperframes) |
 | **Python-Bibliotheken** | Bilder, Lesen der Kamera-Infozeile (OCR) und KI-Freistellung von Fotos | 211,7 MB (38 Pakete) | [Pillow](https://pypi.org/project/pillow/) · [NumPy](https://pypi.org/project/numpy/) · [SciPy](https://pypi.org/project/scipy/) · [ONNX Runtime](https://pypi.org/project/onnxruntime/) · [RapidOCR](https://pypi.org/project/rapidocr/) · [rembg](https://pypi.org/project/rembg/) |
 | **Chrome für HyperFrames** | Zeichnet die Animationen. Er ist von Ihrem Browser getrennt | 127,9 MB (Chrome 158.0.8127.88) | [Chrome Headless Shell](https://developer.chrome.com/docs/automation-and-testing/headless-chrome-shell) |
-| **Editor Trail Cam** | Das Programm | 39,6 MB, 39.602.709 Bytes | [demo](https://brazilianwildcats.github.io/editor-trail-cam-demo/) |
+| **Editor Trail Cam** | Das Programm | 39,6 MB, 39.618.385 Bytes | [demo](https://brazilianwildcats.github.io/editor-trail-cam-demo/) |
 
 Größen am 27.12.2026 bei den offiziellen Quellen geprüft. Die der anderen Programme ändern sich, wenn neue Versionen erscheinen.
 

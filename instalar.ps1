@@ -15,7 +15,6 @@ try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch {}
 
 $REPO = 'brazilianwildcats/editor-trail-cam-beta'
 $URL_VERSAO = "https://raw.githubusercontent.com/$REPO/main/versao.json"
-$URL_ZIP = "https://github.com/$REPO/releases/latest/download/editor-trail-cam.zip"
 $COMANDO = "irm https://raw.githubusercontent.com/$REPO/main/instalar.ps1 | iex"
 $HF_VERSAO = 'hyperframes@0.9.104'
 
@@ -214,7 +213,7 @@ try {
     Diz '  • HyperFrames 0.9.104 .... anima as etiquetas (34,1 MB)' '  • HyperFrames 0.9.104 .... animates the labels (34.1 MB)' '  • HyperFrames 0.9.104 .... animiert die Einblendungen (34,1 MB)'
     Diz '  • Bibliotecas Python ..... imagens, leitura da tarja (OCR) e recorte por IA (211,7 MB)' '  • Python libraries ....... images, reading the camera strip (OCR), AI cut-out (211.7 MB)' '  • Python-Bibliotheken .... Bilder, Lesen der Kamera-Infozeile (OCR), KI-Freistellung (211,7 MB)'
     Diz '  • Chrome do HyperFrames .. desenha as animações (127,9 MB)' "  • HyperFrames' Chrome ..... draws the animations (127.9 MB)" '  • Chrome für HyperFrames . zeichnet die Animationen (127,9 MB)'
-    Diz '  • O programa ............. Editor Trail Cam (39,6 MB, 39.602.709 bytes)' '  • The program ............ Editor Trail Cam (39.6 MB, 39,602,709 bytes)' '  • Das Programm ........... Editor Trail Cam (39,6 MB, 39.602.709 Bytes)'
+    Diz '  • O programa ............. Editor Trail Cam (39,6 MB, 39.618.385 bytes)' '  • The program ............ Editor Trail Cam (39.6 MB, 39,618,385 bytes)' '  • Das Programm ........... Editor Trail Cam (39,6 MB, 39.618.385 Bytes)'
     Write-Host ''
     Diz 'Leva de 5 a 20 minutos, conforme a internet. O Windows pode pedir permissão (botão "Sim") para o Node.js.' 'It takes 5 to 20 minutes, depending on the internet. Windows may ask for permission ("Yes") for Node.js.' 'Das dauert 5 bis 20 Minuten, je nach Internet. Windows fragt bei Node.js eventuell nach einer Erlaubnis ("Ja").'
     Diz 'Antes de continuar, saiba que:' 'Before you continue, please note:' 'Bevor Sie fortfahren:'
@@ -230,7 +229,7 @@ try {
     # ------------------------------------------------------------------------------------------- 2. programas de apoio
     AtualizaPath
     if (-not $env:ETC_SEM_PROGRAMAS) {
-        Titulo '1/6  Python 3.13 — a linguagem do programa' '1/6  Python 3.13 — the program language' '1/6  Python 3.13 — die Sprache des Programms'
+        Titulo '1/7  Python 3.13 — a linguagem do programa' '1/7  Python 3.13 — the program language' '1/7  Python 3.13 — die Sprache des Programms'
         if (VersaoPy) { Ok "já instalado ($(VersaoPy))" "already installed ($(VersaoPy))" "schon installiert ($(VersaoPy))" }
         else {
             Diz 'Baixando e instalando o Python 3.13 (python.org)…' 'Downloading and installing Python 3.13 (python.org)…' 'Python 3.13 wird heruntergeladen und installiert (python.org)…'
@@ -239,7 +238,7 @@ try {
             Ok "instalado ($(VersaoPy))" "installed ($(VersaoPy))" "installiert ($(VersaoPy))"
         }
 
-        Titulo '2/6  ffmpeg — lê e converte os vídeos' '2/6  ffmpeg — reads and converts the videos' '2/6  ffmpeg — liest und konvertiert die Videos'
+        Titulo '2/7  ffmpeg — lê e converte os vídeos' '2/7  ffmpeg — reads and converts the videos' '2/7  ffmpeg — liest und konvertiert die Videos'
         if ((Tem 'ffmpeg') -and (Tem 'ffprobe')) { Ok 'já instalado' 'already installed' 'schon installiert' }
         else {
             Diz 'Baixando e instalando o ffmpeg (gyan.dev)…' 'Downloading and installing ffmpeg (gyan.dev)…' 'ffmpeg wird heruntergeladen und installiert (gyan.dev)…'
@@ -248,7 +247,7 @@ try {
             Ok 'instalado' 'installed' 'installiert'
         }
 
-        Titulo '3/6  Node.js — roda o HyperFrames (animações)' '3/6  Node.js — runs HyperFrames (animations)' '3/6  Node.js — startet HyperFrames (Animationen)'
+        Titulo '3/7  Node.js — roda o HyperFrames (animações)' '3/7  Node.js — runs HyperFrames (animations)' '3/7  Node.js — startet HyperFrames (Animationen)'
         $nodeOk = $false
         if (Tem 'node') { $v = (& node --version) -replace '^v', ''; $p = $v.Split('.'); $nodeOk = ([int]$p[0] -gt 22) -or ([int]$p[0] -eq 22 -and [int]$p[1] -ge 19) }
         if ($nodeOk) { Ok "já instalado (v$v)" "already installed (v$v)" "schon installiert (v$v)" }
@@ -263,15 +262,21 @@ try {
     # ------------------------------------------------------------------------------------------- 3. o programa
     # de novo aqui: a pessoa pode ter começado uma conversão enquanto os programas eram baixados
     if (ConversaoRodando $PASTA) { AvisaConversao; return }
-    Titulo '4/6  Editor Trail Cam — o programa' '4/6  Editor Trail Cam — the program' '4/6  Editor Trail Cam — das Programm'
+    Titulo '4/7  Editor Trail Cam — baixar e conferir' '4/7  Editor Trail Cam — download and check' '4/7  Editor Trail Cam — herunterladen und prüfen'
     $tmp = Join-Path $env:TEMP ('editor-trail-cam-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
     New-Item -ItemType Directory -Force $tmp | Out-Null
     $zip = Join-Path $tmp 'editor-trail-cam.zip'
     if ($env:ETC_ZIP) { Copy-Item $env:ETC_ZIP $zip }
     else {
-        Diz 'Baixando do GitHub (39,6 MB, 39.602.709 bytes)…' 'Downloading from GitHub (39.6 MB, 39,602,709 bytes)…' 'Download von GitHub (39,6 MB, 39.602.709 Bytes)…'
-        try { Invoke-WebRequest $URL_ZIP -OutFile $zip -UseBasicParsing }
+        Diz 'Baixando do GitHub (39,6 MB, 39.618.385 bytes)…' 'Downloading from GitHub (39.6 MB, 39,618,385 bytes)…' 'Download von GitHub (39,6 MB, 39.618.385 Bytes)…'
+        # o zip da versão anunciada (e não "o mais novo"): o pacote e a impressão digital são sempre da mesma versão (28/12/2026)
+        if ("$($nova.versao)" -notmatch '^\d+\.\d+\.\d+$') { Para 'O GitHub respondeu com uma versão que não entendi. Tente de novo mais tarde.' "GitHub answered with a version I couldn't understand. Try again later." 'GitHub hat eine unverständliche Version gemeldet. Versuchen Sie es später erneut.' }
+        try { Invoke-WebRequest "https://github.com/$REPO/releases/download/v$($nova.versao)/editor-trail-cam.zip" -OutFile $zip -UseBasicParsing }
         catch { Para 'Não consegui baixar o programa. Confira a internet e tente de novo.' "I couldn't download the program. Check the internet connection and try again." 'Das Programm konnte nicht heruntergeladen werden. Prüfen Sie die Internetverbindung und versuchen Sie es erneut.' }
+    }
+    if ($nova) {   # o zip baixado precisa ter a impressão digital (SHA-256) que o versao.json anuncia
+        $esperado = "$($nova.zip_sha256)".Trim().ToLower()
+        if ($esperado -notmatch '^[0-9a-f]{64}$' -or $esperado -ne (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLower()) { Para 'O pacote baixado não confere com o publicado, e nada foi instalado. Tente de novo daqui a 10 minutos.' 'The downloaded package does not match the published one, so nothing was installed. Try again in 10 minutes.' 'Das heruntergeladene Paket stimmt nicht mit dem veröffentlichten überein, es wurde nichts installiert. Versuchen Sie es in 10 Minuten erneut.' }
     }
     $novoDir = Join-Path $tmp 'novo'
     Diz 'Abrindo o pacote…' 'Unpacking…' 'Entpacken…'
@@ -279,6 +284,14 @@ try {
     [IO.Compression.ZipFile]::ExtractToDirectory($zip, $novoDir)
     $manNovo = Get-Content (Join-Path $novoDir 'manifesto.json') -Raw -Encoding UTF8 | ConvertFrom-Json
     $arqNovos = @($manNovo.arquivos.PSObject.Properties.Name)
+    # os nomes da lista precisam ficar DENTRO da pasta do programa (nada de "..", caminho absoluto ou unidade)
+    function CaminhoSeguro($base, $rel) {
+        if (-not $rel -or [IO.Path]::IsPathRooted($rel) -or $rel -match '(^|[\\/])\.\.([\\/]|$)' -or $rel -match '[:*?"<>|]') { return $false }
+        return [IO.Path]::GetFullPath((Join-Path $base $rel)).StartsWith([IO.Path]::GetFullPath($base).TrimEnd('\') + '\', [StringComparison]::OrdinalIgnoreCase)
+    }
+    foreach ($f in $arqNovos) {
+        if (-not (CaminhoSeguro $PASTA $f)) { Para "Pacote com nome de arquivo inválido ($f). Nada foi instalado." "Package with an invalid file name ($f). Nothing was installed." "Paket mit ungültigem Dateinamen ($f). Es wurde nichts installiert." }
+    }
     # confere a impressão digital de cada arquivo (download incompleto ou estragado = para antes de mexer em algo)
     $sha = [Security.Cryptography.SHA256]::Create()
     foreach ($f in $arqNovos) {
@@ -290,11 +303,25 @@ try {
     }
     Ok "pacote conferido ($($arqNovos.Count) arquivos, versão $($manNovo.versao))" "package checked ($($arqNovos.Count) files, version $($manNovo.versao))" "Paket geprüft ($($arqNovos.Count) Dateien, Version $($manNovo.versao))"
 
+    # ------------------------------------------------------------------------------------------- 4. bibliotecas
+    # antes de trocar o programa (28/12/2026): se elas falharem, a versão que a pessoa tinha continua inteira
+    if (-not $env:ETC_SEM_PROGRAMAS) {
+        Titulo '5/7  Bibliotecas do Python — imagens, OCR da tarja e recorte por IA' '5/7  Python libraries — images, strip OCR and AI cut-out' '5/7  Python-Bibliotheken — Bilder, OCR der Infozeile und KI-Freistellung'
+        Diz 'Baixando (pode levar alguns minutos)…' 'Downloading (may take a few minutes)…' 'Download (kann einige Minuten dauern)…'
+        $cod = Roda 'py' @('-3.13', '-m', 'pip', 'install', '--disable-pip-version-check', '--progress-bar', 'on', '-r', (Join-Path $novoDir 'requisitos.txt'))
+        if ($cod) { Para 'As bibliotecas do Python não foram instaladas. Confira a internet e tente de novo.' 'The Python libraries were not installed. Check the internet connection and try again.' 'Die Python-Bibliotheken wurden nicht installiert. Prüfen Sie die Internetverbindung und versuchen Sie es erneut.' }
+        Ok 'instaladas' 'installed' 'installiert'
+    }
+
+    # ------------------------------------------------------------------------------------------- 5. troca os arquivos do programa
+    if (ConversaoRodando $PASTA) { AvisaConversao; return }   # as bibliotecas levam alguns minutos
+    Titulo '6/7  Editor Trail Cam — instalar' '6/7  Editor Trail Cam — install' '6/7  Editor Trail Cam — installieren'
     New-Item -ItemType Directory -Force $PASTA | Out-Null
     $manVelhoP = Join-Path $PASTA 'manifesto.json'
-    $arqVelhos = @()
+    $arqVelhos = @(); $manVelhoBytes = $null
     $marcaAtu = Join-Path $PASTA 'atualizacao-em-andamento.txt'
     if (Test-Path $manVelhoP) {
+        $manVelhoBytes = [IO.File]::ReadAllBytes($manVelhoP)
         $manVelho = Get-Content $manVelhoP -Raw -Encoding UTF8 | ConvertFrom-Json
         $arqVelhos = @($manVelho.arquivos.PSObject.Properties.Name)
     }
@@ -314,20 +341,50 @@ try {
         Get-ChildItem (Join-Path $PASTA 'Versões anteriores') -Directory | Where-Object { $_.Name -match '^\d+\.\d+\.\d+$' -and $_.Name -ne $manVelho.versao } | Remove-Item -Recurse -Force
         Set-Content -LiteralPath $marcaAtu -Encoding ASCII -Value $manVelho.versao
     }
-    Diz 'Copiando os arquivos do programa…' 'Copying the program files…' 'Programmdateien werden kopiert…'
-    foreach ($f in $arqNovos) {
-        if ($f.StartsWith('Dados do usu')) { continue }   # nunca: os dados da pessoa
-        $dst = Join-Path $PASTA $f
-        New-Item -ItemType Directory -Force (Split-Path $dst) | Out-Null
-        Copy-Item -LiteralPath (Join-Path $novoDir $f) -Destination $dst -Force
+    # a cópia guardada é a da marca: vale também para a atualização anterior que parou por falta de energia
+    $guarda = ''
+    if (Test-Path -LiteralPath $marcaAtu) {
+        $va = "$(Get-Content -LiteralPath $marcaAtu -TotalCount 1)".Trim()
+        if ($va -match '^\d+\.\d+\.\d+$') { $guarda = Join-Path $PASTA "Versões anteriores\$va" }
     }
-    Copy-Item -LiteralPath (Join-Path $novoDir 'manifesto.json') -Destination $manVelhoP -Force   # a lista desta versão (a próxima atualização usa)
-    # arquivos que a versão nova não tem mais (só os que vieram com o programa; nada criado pela pessoa)
+    Diz 'Copiando os arquivos do programa…' 'Copying the program files…' 'Programmdateien werden kopiert…'
+    # O versao.json é o último: se faltar energia no meio, o programa continua se dizendo na versão antiga, e atualizar de novo conserta.
+    # Só cópias simples, de propósito: renomear os arquivos um a um fez um antivírus barrar um instalador.
+    # 'Dados do usuário' nunca entra: são os dados da pessoa.
+    $ordem = @($arqNovos | Where-Object { $_ -notin 'manifesto.json', 'versao.json' -and -not $_.StartsWith('Dados do usu') }) + 'manifesto.json' + @($arqNovos | Where-Object { $_ -eq 'versao.json' })
+    $faltavam = New-Object 'System.Collections.Generic.HashSet[string]'
+    try {
+        foreach ($f in $ordem) {
+            $dst = Join-Path $PASTA $f
+            if (-not (Test-Path -LiteralPath $dst)) { [void]$faltavam.Add($f) }
+            New-Item -ItemType Directory -Force (Split-Path $dst) | Out-Null
+            Copy-Item -LiteralPath (Join-Path $novoDir $f) -Destination $dst -Force -ErrorAction Stop
+        }
+    } catch {
+        # um arquivo não pôde ser trocado (aberto em outro programa, antivírus, disco cheio): tudo volta à versão de antes (28/12/2026)
+        $porque = $_.Exception.Message; $presos = 0
+        $igual = { param($a, $b) try { (Get-FileHash -LiteralPath $a -ErrorAction Stop).Hash -eq (Get-FileHash -LiteralPath $b -ErrorAction Stop).Hash } catch { $false } }
+        foreach ($f in $ordem) {
+            $dst = Join-Path $PASTA $f; $a = if ($guarda) { Join-Path $guarda $f } else { '' }
+            try {
+                if ($f -eq 'manifesto.json' -and $manVelhoBytes) { [IO.File]::WriteAllBytes($dst, $manVelhoBytes) }
+                elseif ($a -and (Test-Path -LiteralPath $a)) { if (-not (& $igual $a $dst)) { Copy-Item -LiteralPath $a -Destination $dst -Force -ErrorAction Stop } }
+                elseif ($faltavam.Contains($f) -and (Test-Path -LiteralPath $dst)) { Remove-Item -LiteralPath $dst -Force -ErrorAction Stop }
+            } catch { $presos++ }
+        }
+        Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
+        Write-Host "   $porque" -ForegroundColor DarkGray
+        if ($presos) { Para 'Não consegui trocar os arquivos do programa. Feche o Editor Trail Cam e rode o atualizador de novo: ele termina o trabalho.' "I couldn't replace the program files. Close Editor Trail Cam and run the updater again: it will finish the job." 'Die Programmdateien konnten nicht ersetzt werden. Schließen Sie Editor Trail Cam und starten Sie den Updater erneut: Er bringt die Arbeit zu Ende.' }
+        if (Test-Path -LiteralPath $marcaAtu) { Remove-Item -LiteralPath $marcaAtu -Force }
+        if ($guarda) { Para 'Não consegui trocar os arquivos do programa, e a versão que você tinha foi devolvida. Feche o Editor Trail Cam e tente de novo.' "I couldn't replace the program files, so the version you had was put back. Close Editor Trail Cam and try again." 'Die Programmdateien konnten nicht ersetzt werden, Ihre bisherige Version wurde wiederhergestellt. Schließen Sie Editor Trail Cam und versuchen Sie es erneut.' }
+        Para 'Não consegui copiar os arquivos do programa. Confira o espaço no disco e tente de novo.' "I couldn't copy the program files. Check the disk space and try again." 'Die Programmdateien konnten nicht kopiert werden. Prüfen Sie den Speicherplatz und versuchen Sie es erneut.'
+    }
+    # arquivos que a versão nova não tem mais (só os que vieram com o programa; nada criado pela pessoa). Preso: fica, não atrapalha
     $setNovos = New-Object 'System.Collections.Generic.HashSet[string]' (, [string[]]$arqNovos)
     foreach ($f in $arqVelhos) {
-        if (-not $setNovos.Contains($f) -and -not $f.StartsWith('Dados do usu')) {
+        if (-not $setNovos.Contains($f) -and -not $f.StartsWith('Dados do usu') -and (CaminhoSeguro $PASTA $f)) {
             $p = Join-Path $PASTA $f
-            if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Force }
+            if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Force -ErrorAction SilentlyContinue }
         }
     }
     if (Test-Path -LiteralPath $marcaAtu) { Remove-Item -LiteralPath $marcaAtu -Force }
@@ -348,15 +405,9 @@ try {
     Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
     Ok "programa na pasta $PASTA" "program in $PASTA" "Programm im Ordner $PASTA"
 
-    # ------------------------------------------------------------------------------------------- 4. bibliotecas e Chrome
+    # ------------------------------------------------------------------------------------------- 6. Chrome
     if (-not $env:ETC_SEM_PROGRAMAS) {
-        Titulo '5/6  Bibliotecas do Python — imagens, OCR da tarja e recorte por IA' '5/6  Python libraries — images, strip OCR and AI cut-out' '5/6  Python-Bibliotheken — Bilder, OCR der Infozeile und KI-Freistellung'
-        Diz 'Baixando (pode levar alguns minutos)…' 'Downloading (may take a few minutes)…' 'Download (kann einige Minuten dauern)…'
-        $cod = Roda 'py' @('-3.13', '-m', 'pip', 'install', '--disable-pip-version-check', '--progress-bar', 'on', '-r', (Join-Path $PASTA 'requisitos.txt'))
-        if ($cod) { Para 'As bibliotecas do Python não foram instaladas. Confira a internet e tente de novo.' 'The Python libraries were not installed. Check the internet connection and try again.' 'Die Python-Bibliotheken wurden nicht installiert. Prüfen Sie die Internetverbindung und versuchen Sie es erneut.' }
-        Ok 'instaladas' 'installed' 'installiert'
-
-        Titulo '6/6  Chrome do HyperFrames — desenha as animações' "6/6  HyperFrames' Chrome — draws the animations" '6/6  Chrome für HyperFrames — zeichnet die Animationen'
+        Titulo '7/7  Chrome do HyperFrames — desenha as animações' "7/7  HyperFrames' Chrome — draws the animations" '7/7  Chrome für HyperFrames — zeichnet die Animationen'
         Diz 'Baixando (só na primeira vez)…' 'Downloading (first time only)…' 'Download (nur beim ersten Mal)…'
         Push-Location (Join-Path $PASTA 'Scripts de edição\Etiquetas animadas HyperFrames')
         $cod = 1
@@ -368,7 +419,7 @@ try {
         else { Ok 'pronto' 'ready' 'bereit' }
     }
 
-    # ------------------------------------------------------------------------------------------- 5. atalhos
+    # ------------------------------------------------------------------------------------------- 7. atalhos
     $abrir = Join-Path $PASTA 'Programa web\Abrir Editor Trail Cam.bat'
     $icone = Join-Path $PASTA 'Identidade visual\Ícone do programa\Editor Trail Cam.ico'
     $atualizar = Join-Path $PASTA 'Atualizar Editor Trail Cam.bat'
