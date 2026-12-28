@@ -20,9 +20,9 @@ O instalador baixa só o que faltar, tudo gratuito e das fontes oficiais, e perg
 | **Node.js** | Roda o HyperFrames | 36,8 MB (Node.js 26.15.1) | [nodejs.org](https://nodejs.org/) |
 | **HyperFrames 0.9.104** | Anima as etiquetas | 34,1 MB (77 pacotes) | [HyperFrames](https://github.com/heygen-com/hyperframes) |
 | **Bibliotecas do Python** | Imagens, leitura da tarja da câmera (OCR) e recorte de fotos por IA | 211,7 MB (38 pacotes) | [Pillow](https://pypi.org/project/pillow/) · [NumPy](https://pypi.org/project/numpy/) · [SciPy](https://pypi.org/project/scipy/) · [ONNX Runtime](https://pypi.org/project/onnxruntime/) · [RapidOCR](https://pypi.org/project/rapidocr/) · [rembg](https://pypi.org/project/rembg/) |
-| **Detecção de animais** (opcional) | Uma IA sugere o trecho em que aparece um animal, uma pessoa ou um veículo; você confere. O instalador pergunta antes | 81,0 MB, 81.001.326 bytes (no disco: 109,5 MB, 109.474.640 bytes) | [MegaDetector v6](https://github.com/microsoft/MegaDetector) · [ONNX Runtime](https://onnxruntime.ai/) |
+| **Detecção de animais** (opcional) | Uma IA sugere o trecho em que aparece um animal e separa os vídeos só com pessoas ou veículos; você confere. O instalador pergunta antes | 81,0 MB, 81.001.326 bytes (no disco: 109,5 MB, 109.474.640 bytes) | [MegaDetector v6](https://github.com/microsoft/MegaDetector) · [ONNX Runtime](https://onnxruntime.ai/) |
 | **Chrome do HyperFrames** | Desenha as animações. É separado do seu navegador | 127,9 MB (Chrome 158.0.8127.88) | [Chrome Headless Shell](https://developer.chrome.com/docs/automation-and-testing/headless-chrome-shell) |
-| **Editor Trail Cam** | O programa | 39,8 MB, 39.754.490 bytes | [demo](https://brazilianwildcats.github.io/editor-trail-cam-demo/) |
+| **Editor Trail Cam** | O programa | 39,8 MB, 39.762.162 bytes | [demo](https://brazilianwildcats.github.io/editor-trail-cam-demo/) |
 
 Tamanhos conferidos nas fontes oficiais em 27/12/2026. Os dos outros programas mudam quando saem versões novas deles.
 
@@ -73,9 +73,9 @@ The installer only downloads what is missing, all free and from the official sou
 | **Node.js** | Runs HyperFrames | 36.8 MB (Node.js 26.15.1) | [nodejs.org](https://nodejs.org/) |
 | **HyperFrames 0.9.104** | Animates the labels | 34.1 MB (77 packages) | [HyperFrames](https://github.com/heygen-com/hyperframes) |
 | **Python libraries** | Images, reading the camera strip (OCR) and AI photo cut-out | 211.7 MB (38 packages) | [Pillow](https://pypi.org/project/pillow/) · [NumPy](https://pypi.org/project/numpy/) · [SciPy](https://pypi.org/project/scipy/) · [ONNX Runtime](https://pypi.org/project/onnxruntime/) · [RapidOCR](https://pypi.org/project/rapidocr/) · [rembg](https://pypi.org/project/rembg/) |
-| **Animal detection** (optional) | An AI suggests the part where an animal, a person or a vehicle appears; you check it. The installer asks first | 81.0 MB, 81,001,326 bytes (on disk: 109.5 MB, 109,474,640 bytes) | [MegaDetector v6](https://github.com/microsoft/MegaDetector) · [ONNX Runtime](https://onnxruntime.ai/) |
+| **Animal detection** (optional) | An AI suggests the part where an animal appears and sets aside videos with only people or vehicles; you check it. The installer asks first | 81.0 MB, 81,001,326 bytes (on disk: 109.5 MB, 109,474,640 bytes) | [MegaDetector v6](https://github.com/microsoft/MegaDetector) · [ONNX Runtime](https://onnxruntime.ai/) |
 | **HyperFrames' Chrome** | Draws the animations. It is separate from your web browser | 127.9 MB (Chrome 158.0.8127.88) | [Chrome Headless Shell](https://developer.chrome.com/docs/automation-and-testing/headless-chrome-shell) |
-| **Editor Trail Cam** | The program | 39.8 MB, 39,754,490 bytes | [demo](https://brazilianwildcats.github.io/editor-trail-cam-demo/) |
+| **Editor Trail Cam** | The program | 39.8 MB, 39,762,162 bytes | [demo](https://brazilianwildcats.github.io/editor-trail-cam-demo/) |
 
 Sizes checked at the official sources on 2026-12-27. Those of the other programs change when new versions of them come out.
 
@@ -126,9 +126,9 @@ Das Installationsprogramm lädt nur herunter, was fehlt, alles kostenlos und aus
 | **Node.js** | Startet HyperFrames | 36,8 MB (Node.js 26.15.1) | [nodejs.org](https://nodejs.org/) |
 | **HyperFrames 0.9.104** | Animiert die Einblendungen | 34,1 MB (77 Pakete) | [HyperFrames](https://github.com/heygen-com/hyperframes) |
 | **Python-Bibliotheken** | Bilder, Lesen der Kamera-Infozeile (OCR) und KI-Freistellung von Fotos | 211,7 MB (38 Pakete) | [Pillow](https://pypi.org/project/pillow/) · [NumPy](https://pypi.org/project/numpy/) · [SciPy](https://pypi.org/project/scipy/) · [ONNX Runtime](https://pypi.org/project/onnxruntime/) · [RapidOCR](https://pypi.org/project/rapidocr/) · [rembg](https://pypi.org/project/rembg/) |
-| **Tiererkennung** (optional) | Eine KI schlägt den Abschnitt vor, in dem ein Tier, eine Person oder ein Fahrzeug zu sehen ist; Sie prüfen ihn. Das Installationsprogramm fragt vorher | 81,0 MB, 81.001.326 Bytes (auf der Festplatte: 109,5 MB, 109.474.640 Bytes) | [MegaDetector v6](https://github.com/microsoft/MegaDetector) · [ONNX Runtime](https://onnxruntime.ai/) |
+| **Tiererkennung** (optional) | Eine KI schlägt den Abschnitt vor, in dem ein Tier zu sehen ist, und legt Videos nur mit Personen oder Fahrzeugen beiseite; Sie prüfen das Ergebnis. Das Installationsprogramm fragt vorher | 81,0 MB, 81.001.326 Bytes (auf der Festplatte: 109,5 MB, 109.474.640 Bytes) | [MegaDetector v6](https://github.com/microsoft/MegaDetector) · [ONNX Runtime](https://onnxruntime.ai/) |
 | **Chrome für HyperFrames** | Zeichnet die Animationen. Er ist von Ihrem Browser getrennt | 127,9 MB (Chrome 158.0.8127.88) | [Chrome Headless Shell](https://developer.chrome.com/docs/automation-and-testing/headless-chrome-shell) |
-| **Editor Trail Cam** | Das Programm | 39,8 MB, 39.754.490 Bytes | [demo](https://brazilianwildcats.github.io/editor-trail-cam-demo/) |
+| **Editor Trail Cam** | Das Programm | 39,8 MB, 39.762.162 Bytes | [demo](https://brazilianwildcats.github.io/editor-trail-cam-demo/) |
 
 Größen am 27.12.2026 bei den offiziellen Quellen geprüft. Die der anderen Programme ändern sich, wenn neue Versionen erscheinen.
 
@@ -179,9 +179,9 @@ El instalador descarga solo lo que falte, todo gratis y de las fuentes oficiales
 | **Node.js** | Hace funcionar HyperFrames | 36,8 MB (Node.js 26.15.1) | [nodejs.org](https://nodejs.org/) |
 | **HyperFrames 0.9.104** | Anima las etiquetas | 34,1 MB (77 paquetes) | [HyperFrames](https://github.com/heygen-com/hyperframes) |
 | **Bibliotecas de Python** | Imágenes, lectura de la franja de la cámara (OCR) y recorte de fotos con IA | 211,7 MB (38 paquetes) | [Pillow](https://pypi.org/project/pillow/) · [NumPy](https://pypi.org/project/numpy/) · [SciPy](https://pypi.org/project/scipy/) · [ONNX Runtime](https://pypi.org/project/onnxruntime/) · [RapidOCR](https://pypi.org/project/rapidocr/) · [rembg](https://pypi.org/project/rembg/) |
-| **Detección de animales** (opcional) | Una IA sugiere el tramo en que aparece un animal, una persona o un vehículo; tú lo revisas. El instalador pregunta antes | 81,0 MB, 81.001.326 bytes (en el disco: 109,5 MB, 109.474.640 bytes) | [MegaDetector v6](https://github.com/microsoft/MegaDetector) · [ONNX Runtime](https://onnxruntime.ai/) |
+| **Detección de animales** (opcional) | Una IA sugiere el tramo en que aparece un animal y aparta los videos solo con personas o vehículos; tú lo revisas. El instalador pregunta antes | 81,0 MB, 81.001.326 bytes (en el disco: 109,5 MB, 109.474.640 bytes) | [MegaDetector v6](https://github.com/microsoft/MegaDetector) · [ONNX Runtime](https://onnxruntime.ai/) |
 | **Chrome de HyperFrames** | Dibuja las animaciones. Es independiente de tu navegador | 127,9 MB (Chrome 158.0.8127.88) | [Chrome Headless Shell](https://developer.chrome.com/docs/automation-and-testing/headless-chrome-shell) |
-| **Editor Trail Cam** | El programa | 39,8 MB, 39.754.490 bytes | [demo](https://brazilianwildcats.github.io/editor-trail-cam-demo/) |
+| **Editor Trail Cam** | El programa | 39,8 MB, 39.762.162 bytes | [demo](https://brazilianwildcats.github.io/editor-trail-cam-demo/) |
 
 Tamaños comprobados en las fuentes oficiales el 27/12/2026. Los de los otros programas cambian cuando salen versiones nuevas.
 
@@ -233,9 +233,9 @@ L'installateur ne télécharge que ce qui manque, le tout gratuit et depuis les 
 | **Node.js** | Fait fonctionner HyperFrames | 36,8 Mo (Node.js 26.15.1) | [nodejs.org](https://nodejs.org/) |
 | **HyperFrames 0.9.104** | Anime les étiquettes | 34,1 Mo (77 paquets) | [HyperFrames](https://github.com/heygen-com/hyperframes) |
 | **Bibliothèques Python** | Images, lecture du bandeau de la caméra (OCR) et détourage de photos par IA | 211,7 Mo (38 paquets) | [Pillow](https://pypi.org/project/pillow/) · [NumPy](https://pypi.org/project/numpy/) · [SciPy](https://pypi.org/project/scipy/) · [ONNX Runtime](https://pypi.org/project/onnxruntime/) · [RapidOCR](https://pypi.org/project/rapidocr/) · [rembg](https://pypi.org/project/rembg/) |
-| **Détection des animaux** (facultatif) | Une IA propose le passage où apparaît un animal, une personne ou un véhicule ; vous vérifiez. L'installateur demande avant | 81,0 Mo, 81 001 326 octets (sur le disque : 109,5 Mo, 109 474 640 octets) | [MegaDetector v6](https://github.com/microsoft/MegaDetector) · [ONNX Runtime](https://onnxruntime.ai/) |
+| **Détection des animaux** (facultatif) | Une IA propose le passage où apparaît un animal et met de côté les vidéos avec seulement des personnes ou des véhicules ; vous vérifiez. L'installateur demande avant | 81,0 Mo, 81 001 326 octets (sur le disque : 109,5 Mo, 109 474 640 octets) | [MegaDetector v6](https://github.com/microsoft/MegaDetector) · [ONNX Runtime](https://onnxruntime.ai/) |
 | **Chrome de HyperFrames** | Dessine les animations. Il est séparé de votre navigateur | 127,9 Mo (Chrome 158.0.8127.88) | [Chrome Headless Shell](https://developer.chrome.com/docs/automation-and-testing/headless-chrome-shell) |
-| **Editor Trail Cam** | Le programme | 39,8 Mo, 39 754 490 octets | [demo](https://brazilianwildcats.github.io/editor-trail-cam-demo/) |
+| **Editor Trail Cam** | Le programme | 39,8 Mo, 39 762 162 octets | [demo](https://brazilianwildcats.github.io/editor-trail-cam-demo/) |
 
 Tailles vérifiées auprès des sources officielles le 27/12/2026. Celles des autres programmes changent quand de nouvelles versions sortent.
 
