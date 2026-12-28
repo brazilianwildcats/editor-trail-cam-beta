@@ -1,6 +1,6 @@
 # Editor Trail Cam · beta
 
-**Português** · [English](#english) · [Deutsch](#deutsch)
+**Português** · [English](#english) · [Deutsch](#deutsch) · [Español](#español) · [Français](#français)
 
 Programa para editar os vídeos da sua câmera de trilha: etiqueta animada de cada espécie, contador de registros, "no dia seguinte", ficha ecológica, encerramento, capa e Shorts para o YouTube.
 
@@ -20,8 +20,9 @@ O instalador baixa só o que faltar, tudo gratuito e das fontes oficiais, e perg
 | **Node.js** | Roda o HyperFrames | 36,8 MB (Node.js 26.15.1) | [nodejs.org](https://nodejs.org/) |
 | **HyperFrames 0.9.104** | Anima as etiquetas | 34,1 MB (77 pacotes) | [HyperFrames](https://github.com/heygen-com/hyperframes) |
 | **Bibliotecas do Python** | Imagens, leitura da tarja da câmera (OCR) e recorte de fotos por IA | 211,7 MB (38 pacotes) | [Pillow](https://pypi.org/project/pillow/) · [NumPy](https://pypi.org/project/numpy/) · [SciPy](https://pypi.org/project/scipy/) · [ONNX Runtime](https://pypi.org/project/onnxruntime/) · [RapidOCR](https://pypi.org/project/rapidocr/) · [rembg](https://pypi.org/project/rembg/) |
+| **Detecção de animais** (opcional) | Uma IA sugere o trecho em que aparece um animal, uma pessoa ou um veículo; você confere. O instalador pergunta antes | 81,0 MB, 81.001.326 bytes (no disco: 109,5 MB, 109.474.640 bytes) | [MegaDetector v6](https://github.com/microsoft/MegaDetector) · [ONNX Runtime](https://onnxruntime.ai/) |
 | **Chrome do HyperFrames** | Desenha as animações. É separado do seu navegador | 127,9 MB (Chrome 158.0.8127.88) | [Chrome Headless Shell](https://developer.chrome.com/docs/automation-and-testing/headless-chrome-shell) |
-| **Editor Trail Cam** | O programa | 39,6 MB, 39.618.385 bytes | [demo](https://brazilianwildcats.github.io/editor-trail-cam-demo/) |
+| **Editor Trail Cam** | O programa | 39,8 MB, 39.754.490 bytes | [demo](https://brazilianwildcats.github.io/editor-trail-cam-demo/) |
 
 Tamanhos conferidos nas fontes oficiais em 27/12/2026. Os dos outros programas mudam quando saem versões novas deles.
 
@@ -72,8 +73,9 @@ The installer only downloads what is missing, all free and from the official sou
 | **Node.js** | Runs HyperFrames | 36.8 MB (Node.js 26.15.1) | [nodejs.org](https://nodejs.org/) |
 | **HyperFrames 0.9.104** | Animates the labels | 34.1 MB (77 packages) | [HyperFrames](https://github.com/heygen-com/hyperframes) |
 | **Python libraries** | Images, reading the camera strip (OCR) and AI photo cut-out | 211.7 MB (38 packages) | [Pillow](https://pypi.org/project/pillow/) · [NumPy](https://pypi.org/project/numpy/) · [SciPy](https://pypi.org/project/scipy/) · [ONNX Runtime](https://pypi.org/project/onnxruntime/) · [RapidOCR](https://pypi.org/project/rapidocr/) · [rembg](https://pypi.org/project/rembg/) |
+| **Animal detection** (optional) | An AI suggests the part where an animal, a person or a vehicle appears; you check it. The installer asks first | 81.0 MB, 81,001,326 bytes (on disk: 109.5 MB, 109,474,640 bytes) | [MegaDetector v6](https://github.com/microsoft/MegaDetector) · [ONNX Runtime](https://onnxruntime.ai/) |
 | **HyperFrames' Chrome** | Draws the animations. It is separate from your web browser | 127.9 MB (Chrome 158.0.8127.88) | [Chrome Headless Shell](https://developer.chrome.com/docs/automation-and-testing/headless-chrome-shell) |
-| **Editor Trail Cam** | The program | 39.6 MB, 39,618,385 bytes | [demo](https://brazilianwildcats.github.io/editor-trail-cam-demo/) |
+| **Editor Trail Cam** | The program | 39.8 MB, 39,754,490 bytes | [demo](https://brazilianwildcats.github.io/editor-trail-cam-demo/) |
 
 Sizes checked at the official sources on 2026-12-27. Those of the other programs change when new versions of them come out.
 
@@ -124,8 +126,9 @@ Das Installationsprogramm lädt nur herunter, was fehlt, alles kostenlos und aus
 | **Node.js** | Startet HyperFrames | 36,8 MB (Node.js 26.15.1) | [nodejs.org](https://nodejs.org/) |
 | **HyperFrames 0.9.104** | Animiert die Einblendungen | 34,1 MB (77 Pakete) | [HyperFrames](https://github.com/heygen-com/hyperframes) |
 | **Python-Bibliotheken** | Bilder, Lesen der Kamera-Infozeile (OCR) und KI-Freistellung von Fotos | 211,7 MB (38 Pakete) | [Pillow](https://pypi.org/project/pillow/) · [NumPy](https://pypi.org/project/numpy/) · [SciPy](https://pypi.org/project/scipy/) · [ONNX Runtime](https://pypi.org/project/onnxruntime/) · [RapidOCR](https://pypi.org/project/rapidocr/) · [rembg](https://pypi.org/project/rembg/) |
+| **Tiererkennung** (optional) | Eine KI schlägt den Abschnitt vor, in dem ein Tier, eine Person oder ein Fahrzeug zu sehen ist; Sie prüfen ihn. Das Installationsprogramm fragt vorher | 81,0 MB, 81.001.326 Bytes (auf der Festplatte: 109,5 MB, 109.474.640 Bytes) | [MegaDetector v6](https://github.com/microsoft/MegaDetector) · [ONNX Runtime](https://onnxruntime.ai/) |
 | **Chrome für HyperFrames** | Zeichnet die Animationen. Er ist von Ihrem Browser getrennt | 127,9 MB (Chrome 158.0.8127.88) | [Chrome Headless Shell](https://developer.chrome.com/docs/automation-and-testing/headless-chrome-shell) |
-| **Editor Trail Cam** | Das Programm | 39,6 MB, 39.618.385 Bytes | [demo](https://brazilianwildcats.github.io/editor-trail-cam-demo/) |
+| **Editor Trail Cam** | Das Programm | 39,8 MB, 39.754.490 Bytes | [demo](https://brazilianwildcats.github.io/editor-trail-cam-demo/) |
 
 Größen am 27.12.2026 bei den offiziellen Quellen geprüft. Die der anderen Programme ändern sich, wenn neue Versionen erscheinen.
 
@@ -153,3 +156,111 @@ irm https://raw.githubusercontent.com/brazilianwildcats/editor-trail-cam-beta/ma
 ### Aktualisieren
 
 Wenn wir eine neue Version ankündigen, fügen Sie **denselben Befehl** erneut ein (oder verwenden Sie "Editor Trail Cam aktualisieren" im Startmenü). Es werden nur die Programmdateien ersetzt: Ihre Kameras, Arten, Einstellungen und das Aussehen bleiben, wie sie sind.
+
+---
+
+## Español
+
+Un programa para editar los videos de tu cámara trampa: etiqueta animada de cada especie, contador de registros, "al día siguiente", ficha ecológica, cierre, portada y Shorts para YouTube.
+
+> [!WARNING]
+> **Versión beta:** el programa todavía está en prueba y puede tener errores (bugs). Si algo sale mal, manda una foto de la pantalla y cuenta qué estabas haciendo. Tus videos originales nunca se modifican.
+
+**¿Quieres verlo antes?** Abre la [demostración en línea](https://brazilianwildcats.github.io/editor-trail-cam-demo/): las pantallas del programa con datos de ejemplo, sin instalar nada (por ahora en portugués, inglés y alemán).
+
+### Qué se instala en tu equipo
+
+El instalador descarga solo lo que falte, todo gratis y de las fuentes oficiales, y pregunta antes de empezar.
+
+| Qué | Para qué sirve | Tamaño de la descarga | Sitio oficial |
+|---|---|---|---|
+| **Python 3.13** | El lenguaje en que está escrito el programa | 29,9 MB (Python 3.13.17) | [python.org](https://www.python.org/downloads/) |
+| **ffmpeg** | Lee y convierte los videos | 264,3 MB (ffmpeg 9.1, versión completa) | [ffmpeg.org](https://ffmpeg.org/) (versión para Windows: [gyan.dev](https://www.gyan.dev/ffmpeg/builds/)) |
+| **Node.js** | Hace funcionar HyperFrames | 36,8 MB (Node.js 26.15.1) | [nodejs.org](https://nodejs.org/) |
+| **HyperFrames 0.9.104** | Anima las etiquetas | 34,1 MB (77 paquetes) | [HyperFrames](https://github.com/heygen-com/hyperframes) |
+| **Bibliotecas de Python** | Imágenes, lectura de la franja de la cámara (OCR) y recorte de fotos con IA | 211,7 MB (38 paquetes) | [Pillow](https://pypi.org/project/pillow/) · [NumPy](https://pypi.org/project/numpy/) · [SciPy](https://pypi.org/project/scipy/) · [ONNX Runtime](https://pypi.org/project/onnxruntime/) · [RapidOCR](https://pypi.org/project/rapidocr/) · [rembg](https://pypi.org/project/rembg/) |
+| **Detección de animales** (opcional) | Una IA sugiere el tramo en que aparece un animal, una persona o un vehículo; tú lo revisas. El instalador pregunta antes | 81,0 MB, 81.001.326 bytes (en el disco: 109,5 MB, 109.474.640 bytes) | [MegaDetector v6](https://github.com/microsoft/MegaDetector) · [ONNX Runtime](https://onnxruntime.ai/) |
+| **Chrome de HyperFrames** | Dibuja las animaciones. Es independiente de tu navegador | 127,9 MB (Chrome 158.0.8127.88) | [Chrome Headless Shell](https://developer.chrome.com/docs/automation-and-testing/headless-chrome-shell) |
+| **Editor Trail Cam** | El programa | 39,8 MB, 39.754.490 bytes | [demo](https://brazilianwildcats.github.io/editor-trail-cam-demo/) |
+
+Tamaños comprobados en las fuentes oficiales el 27/12/2026. Los de los otros programas cambian cuando salen versiones nuevas.
+
+**También conviene saber:**
+
+- Espacio libre recomendado en el disco: **3 GB**. La carpeta predeterminada es `C:\Editor Trail Cam` y puedes elegir otra unidad.
+- En Windows se crean accesos directos en el escritorio y en el menú Inicio, y una entrada en el registro con la carpeta instalada.
+- La primera vez que recortas una foto con IA, el programa descarga otros 178,6 MB (el modelo de IA, una sola vez).
+- Al continuar la instalación, aceptas los términos de uso de Python, ffmpeg y Node.js.
+- Tus videos se quedan en tu equipo: el programa no los envía. Internet se usa para descargar las piezas, buscar especies en iNaturalist y ver si salió una versión nueva (el programa solo consulta GitHub).
+- El cierre del video todavía no tiene voz en español: sale con el texto y los sonidos.
+- Para desinstalar, borra la carpeta del programa y los accesos directos. Python, ffmpeg y Node.js se quitan en Configuración > Aplicaciones.
+
+### Instalar (Windows 10 u 11)
+
+1. Abre **PowerShell**: haz clic en el menú Inicio, escribe `PowerShell` y presiona Enter.
+2. Copia la línea de abajo, pégala en la ventana azul (el botón derecho del mouse pega) y presiona Enter:
+
+```powershell
+irm https://raw.githubusercontent.com/brazilianwildcats/editor-trail-cam-beta/main/instalar.ps1 | iex
+```
+
+3. Elige el idioma (4 = Español) y sigue lo que aparece en la pantalla. El instalador explica cada cosa que descarga y para qué sirve. Tarda de 5 a 20 minutos.
+4. Al final, aparece el acceso directo **Editor Trail Cam** en el escritorio.
+
+### Actualizar
+
+Cuando avisemos que salió una versión nueva, pega **el mismo comando** otra vez (o usa "Actualizar Editor Trail Cam" en el menú Inicio). Solo cambia los archivos del programa: tus cámaras, especies, preferencias y aspecto quedan como están.
+
+---
+
+## Français
+
+Un programme pour monter les vidéos de votre piège photo : étiquette animée de chaque espèce, compteur d'enregistrements, « le lendemain », fiche écologique, fin, miniature et Shorts pour YouTube.
+
+> [!WARNING]
+> **Version bêta :** le programme est encore en test et peut comporter des erreurs (bugs). Si quelque chose ne va pas, envoyez une photo de l'écran et dites ce que vous étiez en train de faire. Vos vidéos originales ne sont jamais modifiées.
+
+**Envie de voir avant ?** Ouvrez la [démonstration en ligne](https://brazilianwildcats.github.io/editor-trail-cam-demo/) : les écrans du programme avec des données d'exemple, sans rien installer (pour l'instant en portugais, anglais et allemand).
+
+### Ce qui est installé sur votre ordinateur
+
+L'installateur ne télécharge que ce qui manque, le tout gratuit et depuis les sources officielles, et demande avant de commencer.
+
+| Quoi | À quoi ça sert | Taille du téléchargement | Site officiel |
+|---|---|---|---|
+| **Python 3.13** | Le langage dans lequel le programme est écrit | 29,9 Mo (Python 3.13.17) | [python.org](https://www.python.org/downloads/) |
+| **ffmpeg** | Lit et convertit les vidéos | 264,3 Mo (ffmpeg 9.1, version complète) | [ffmpeg.org](https://ffmpeg.org/) (version Windows : [gyan.dev](https://www.gyan.dev/ffmpeg/builds/)) |
+| **Node.js** | Fait fonctionner HyperFrames | 36,8 Mo (Node.js 26.15.1) | [nodejs.org](https://nodejs.org/) |
+| **HyperFrames 0.9.104** | Anime les étiquettes | 34,1 Mo (77 paquets) | [HyperFrames](https://github.com/heygen-com/hyperframes) |
+| **Bibliothèques Python** | Images, lecture du bandeau de la caméra (OCR) et détourage de photos par IA | 211,7 Mo (38 paquets) | [Pillow](https://pypi.org/project/pillow/) · [NumPy](https://pypi.org/project/numpy/) · [SciPy](https://pypi.org/project/scipy/) · [ONNX Runtime](https://pypi.org/project/onnxruntime/) · [RapidOCR](https://pypi.org/project/rapidocr/) · [rembg](https://pypi.org/project/rembg/) |
+| **Détection des animaux** (facultatif) | Une IA propose le passage où apparaît un animal, une personne ou un véhicule ; vous vérifiez. L'installateur demande avant | 81,0 Mo, 81 001 326 octets (sur le disque : 109,5 Mo, 109 474 640 octets) | [MegaDetector v6](https://github.com/microsoft/MegaDetector) · [ONNX Runtime](https://onnxruntime.ai/) |
+| **Chrome de HyperFrames** | Dessine les animations. Il est séparé de votre navigateur | 127,9 Mo (Chrome 158.0.8127.88) | [Chrome Headless Shell](https://developer.chrome.com/docs/automation-and-testing/headless-chrome-shell) |
+| **Editor Trail Cam** | Le programme | 39,8 Mo, 39 754 490 octets | [demo](https://brazilianwildcats.github.io/editor-trail-cam-demo/) |
+
+Tailles vérifiées auprès des sources officielles le 27/12/2026. Celles des autres programmes changent quand de nouvelles versions sortent.
+
+**Bon à savoir :**
+
+- Espace libre recommandé sur le disque : **3 Go**. Le dossier par défaut est `C:\Editor Trail Cam` et vous pouvez choisir un autre disque.
+- Sous Windows, des raccourcis sont créés sur le bureau et dans le menu Démarrer, ainsi qu'une entrée dans le registre avec le dossier d'installation.
+- Au premier détourage d'une photo par IA, le programme télécharge 178,6 Mo de plus (le modèle d'IA, une seule fois).
+- En poursuivant l'installation, vous acceptez les conditions d'utilisation de Python, ffmpeg et Node.js.
+- Vos vidéos restent sur votre ordinateur : le programme ne les envoie pas. Internet sert à télécharger les éléments, à chercher des espèces sur iNaturalist et à voir si une nouvelle version est sortie (le programme n'interroge que GitHub).
+- La fin de la vidéo n'a pas encore de voix en français : elle sort avec le texte et les sons.
+- Pour désinstaller, supprimez le dossier du programme et les raccourcis. Python, ffmpeg et Node.js se retirent dans Paramètres > Applications.
+
+### Installer (Windows 10 ou 11)
+
+1. Ouvrez **PowerShell** : cliquez sur le menu Démarrer, tapez `PowerShell` et appuyez sur Entrée.
+2. Copiez la ligne ci-dessous, collez-la dans la fenêtre bleue (le clic droit colle) et appuyez sur Entrée :
+
+```powershell
+irm https://raw.githubusercontent.com/brazilianwildcats/editor-trail-cam-beta/main/instalar.ps1 | iex
+```
+
+3. Choisissez la langue (5 = Français) et suivez ce qui s'affiche. L'installateur explique tout ce qu'il télécharge et à quoi cela sert. Il faut de 5 à 20 minutes.
+4. À la fin, le raccourci **Editor Trail Cam** apparaît sur le bureau.
+
+### Mettre à jour
+
+Quand nous annonçons une nouvelle version, collez de nouveau **la même commande** (ou utilisez « Mettre à jour Editor Trail Cam » dans le menu Démarrer). Seuls les fichiers du programme sont remplacés : vos caméras, espèces, préférences et votre apparence restent tels quels.
