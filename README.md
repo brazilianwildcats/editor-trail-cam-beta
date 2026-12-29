@@ -166,7 +166,7 @@ Un programa para editar los videos de tu cámara trampa: etiqueta animada de cad
 > [!WARNING]
 > **Versión beta:** el programa todavía está en prueba y puede tener errores (bugs). Si algo sale mal, manda una foto de la pantalla y cuenta qué estabas haciendo. Tus videos originales nunca se modifican.
 
-**¿Quieres verlo antes?** Abre la [demostración en línea](https://brazilianwildcats.github.io/editor-trail-cam-demo/): las pantallas del programa con datos de ejemplo, sin instalar nada (por ahora en portugués, inglés y alemán).
+**¿Quieres verlo antes?** Abre la [demostración en línea](https://brazilianwildcats.github.io/editor-trail-cam-demo/): las pantallas del programa con datos de ejemplo, sin instalar nada.
 
 ### Qué se instala en tu equipo
 
@@ -220,7 +220,7 @@ Un programme pour monter les vidéos de votre piège photo : étiquette animée 
 > [!WARNING]
 > **Version bêta :** le programme est encore en test et peut comporter des erreurs (bugs). Si quelque chose ne va pas, envoyez une photo de l'écran et dites ce que vous étiez en train de faire. Vos vidéos originales ne sont jamais modifiées.
 
-**Envie de voir avant ?** Ouvrez la [démonstration en ligne](https://brazilianwildcats.github.io/editor-trail-cam-demo/) : les écrans du programme avec des données d'exemple, sans rien installer (pour l'instant en portugais, anglais et allemand).
+**Envie de voir avant ?** Ouvrez la [démonstration en ligne](https://brazilianwildcats.github.io/editor-trail-cam-demo/) : les écrans du programme avec des données d'exemple, sans rien installer.
 
 ### Ce qui est installé sur votre ordinateur
 
